@@ -8,6 +8,7 @@ import { getPublicDevelopments } from '@/lib/queries/catalog'
 import { getSettings } from '@/lib/queries/settings'
 import { breadcrumbs, itemList, webPage } from '@/lib/seo/jsonld'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { areaSlug } from '@/lib/content/areas'
 import { jsonLd } from '@/lib/seo/site'
 
 
@@ -67,11 +68,11 @@ export default async function DevelopmentsPage({ searchParams }: { searchParams:
           {list.map((d, i) => (
             <li key={d.slug}>
               <article className="group relative">
-                <div className="img-zoom relative aspect-[4/3] overflow-hidden bg-sand">
+                <div className="img-zoom rounded-media relative aspect-[4/3] bg-sand">
                   {d.cover ? <ResponsiveImage image={d.cover} fill priority={i === 0} sizes="(min-width: 1280px) 30vw, (min-width: 768px) 50vw, 100vw" alt="" /> : null}
                   <span className="chip absolute left-3 top-3 !border-transparent bg-paper/95">{BUILDING_TYPE_LABELS[d.buildingType]}</span>
                 </div>
-                <p className="mt-5 text-sm font-semibold text-bronze">{d.area}, {d.city}</p>
+                <p className="relative z-10 mt-5 w-fit text-sm font-semibold text-bronze"><Link href={`/areas/${areaSlug(d.area)}`} className="link-underline">{d.area}</Link>, {d.city}</p>
                 <h2 className="mt-2 text-3xl">
                   <Link href={`/developments/${d.slug}`} className="after:absolute after:inset-0">{d.name}</Link>
                 </h2>

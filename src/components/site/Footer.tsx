@@ -2,7 +2,7 @@ import Link from 'next/link'
 import type { PublicSettings } from '@/lib/queries/settings'
 import { telHref, whatsappHref } from '@/lib/format'
 
-export function Footer({ settings }: { settings: PublicSettings }) {
+export function Footer({ settings, areas = [] }: { settings: PublicSettings; areas?: { name: string; slug: string }[] }) {
   const year = new Date().getFullYear()
   const realtorTel = telHref(settings.phone)
   const realtorWa = whatsappHref(settings.whatsapp)
@@ -10,12 +10,26 @@ export function Footer({ settings }: { settings: PublicSettings }) {
   return (
     <footer className="border-t border-line bg-sand text-ink">
       <div className="container-page grid gap-12 py-16 md:grid-cols-12 md:py-20">
-        <div className="md:col-span-5">
-          {settings.brandTagline ? <p className="eyebrow">{settings.brandTagline}</p> : null}
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-stone">{settings.relationshipStatement}</p>
+        <div className="md:col-span-4">
+          <p className="font-display text-2xl font-bold tracking-[-0.04em] text-charcoal">{settings.brandName}</p>
+          <p className="mt-3 max-w-md text-sm leading-relaxed text-ink">
+            {settings.brandName} is a real estate agent for {settings.developerName} in Addis Ababa, selling apartments and commercial shops in its developments.
+          </p>
+          <p className="mt-4 max-w-md text-sm leading-relaxed text-stone">{settings.relationshipStatement}</p>
         </div>
 
-        <nav aria-label="Footer" className="md:col-span-3">
+        {areas.length ? (
+          <nav aria-label="Neighbourhoods" className="md:col-span-2">
+            <p className="font-semibold text-charcoal"><Link href="/areas" className="link-underline">Neighbourhoods</Link></p>
+            <ul className="mt-5 space-y-3 text-sm">
+              {areas.map((a) => (
+                <li key={a.slug}><Link className="link-underline" href={`/areas/${a.slug}`}>Homes in {a.name}</Link></li>
+              ))}
+            </ul>
+          </nav>
+        ) : null}
+
+        <nav aria-label="Footer" className="md:col-span-2">
           <p className="font-semibold text-charcoal">Explore</p>
           <ul className="mt-5 space-y-3 text-sm">
             <li><Link className="link-underline" href="/properties">All properties</Link></li>
@@ -59,7 +73,7 @@ export function Footer({ settings }: { settings: PublicSettings }) {
       <div className="container-page overflow-hidden" aria-hidden>
         <div
           data-wordmark={settings.brandName}
-          className="-mb-[0.18em] whitespace-nowrap font-display text-[clamp(3.5rem,13vw,11rem)] leading-none tracking-[-0.03em] text-[#e4dfd5] before:content-[attr(data-wordmark)]"
+          className="-mb-[0.18em] whitespace-nowrap font-display text-[clamp(3.5rem,13vw,11rem)] font-bold leading-none tracking-[-0.05em] text-[#d9e1db] before:content-[attr(data-wordmark)]"
         />
       </div>
 

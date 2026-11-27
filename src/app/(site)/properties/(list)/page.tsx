@@ -10,6 +10,7 @@ import { getSettings } from '@/lib/queries/settings'
 import { breadcrumbs, itemList, webPage } from '@/lib/seo/jsonld'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { jsonLd } from '@/lib/seo/site'
+import { areaSlug } from '@/lib/content/areas'
 
 type SearchParams = Promise<Record<string, string | string[] | undefined>>
 
@@ -27,10 +28,12 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
   // Index only the canonical category views (type/area/beds); other combinations are noindex.
   const indexable = !f.q && !f.development && !f.minSize && !f.maxSize && !f.minPrice && !f.maxPrice && f.sort === 'featured' && f.page === 1
   const canonicalQs = serializeListingFilters({ type: f.type, area: f.area, beds: f.beds })
+  // An area-only view is a subset of that neighbourhood's landing page, which carries the ranking signals.
+  const areaOnly = f.area && !f.type && !f.beds
   return pageMetadata({
     title,
     description: `${headline(f)}: apartments and commercial shops in ${s.developerName} developments. Filter by area, bedrooms and size, then request details or a viewing.`,
-    path: `/properties${canonicalQs ? `?${canonicalQs}` : ''}`,
+    path: areaOnly ? `/areas/${areaSlug(f.area!)}` : `/properties${canonicalQs ? `?${canonicalQs}` : ''}`,
     siteName: s.brandName,
     noindex: !indexable,
   })

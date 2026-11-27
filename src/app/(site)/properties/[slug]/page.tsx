@@ -23,6 +23,7 @@ import { getSettings } from '@/lib/queries/settings'
 import { offerAvailability } from '@/lib/seo/jsonld'
 import { pageMetadata } from '@/lib/seo/metadata'
 import { absoluteUrl, jsonLd } from '@/lib/seo/site'
+import { areaSlug } from '@/lib/content/areas'
 
 
 type Params = Promise<{ slug: string }>
@@ -33,8 +34,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!data) return { title: 'Property not found', robots: { index: false } }
   const { property: p, development: d } = data
   const s = await getSettings()
-  const title = p.seoTitle || `${p.title} in ${d.area}, Addis Ababa | ${s.brandName}`
-  const description = p.seoDescription || `${p.summary} ${formatPrice(p)}. Request details or book a viewing.`.slice(0, 300)
+  const title = p.seoTitle || `${p.title} for sale in ${d.area}, Addis Ababa | ${s.brandName}`
+  const description = p.seoDescription || `${p.summary} ${formatPrice(p)}. ${s.developerName} real estate in ${d.area}, Addis Ababa: request details or book a viewing.`.slice(0, 300)
   return pageMetadata({ title, description, path: `/properties/${p.slug}`, siteName: s.brandName, image: data.images[0] })
 }
 
@@ -114,7 +115,7 @@ export default async function PropertyPage({ params }: { params: Params }) {
         <header className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
             <p className="flex items-center gap-1.5 text-sm font-semibold text-bronze">
-              <Icon name="pin" size={14} /> {d.area}, {d.city}
+              <Icon name="pin" size={14} /> <Link href={`/areas/${areaSlug(d.area)}`} className="link-underline">{d.area}</Link>, {d.city}
             </p>
             <h1 className="mt-3 text-4xl leading-[1.08] md:text-[3.4rem]">{p.title}</h1>
           </div>
@@ -190,7 +191,7 @@ export default async function PropertyPage({ params }: { params: Params }) {
 
           <section className="mt-14" aria-labelledby="location">
             <h2 id="location" className="text-3xl">Location</h2>
-            <p className="mt-3 text-stone">{d.area}, {d.city}{d.addressNote ? ` · ${d.addressNote}` : ''}</p>
+            <p className="mt-3 text-stone"><Link href={`/areas/${areaSlug(d.area)}`} className="font-medium text-bronze underline underline-offset-4">{d.area}</Link>, {d.city}{d.addressNote ? ` · ${d.addressNote}` : ''}</p>
             {lat != null && lng != null ? (
               <div className="mt-6"><LocationMap lat={lat} lng={lng} label={d.name} approximate={d.locationPrecision !== 'exact'} /></div>
             ) : (

@@ -14,6 +14,7 @@ import { getPublicDevelopment } from '@/lib/queries/catalog'
 import { getSettings } from '@/lib/queries/settings'
 import { breadcrumbs, itemList, ORG_ID } from '@/lib/seo/jsonld'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { areaSlug } from '@/lib/content/areas'
 import { absoluteUrl, jsonLd } from '@/lib/seo/site'
 
 
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!data) return { title: 'Development not found', robots: { index: false } }
   const { development: d } = data
   const s = await getSettings()
-  const title = d.seoTitle || `${d.name}, ${d.area}: ${BUILDING_TYPE_LABELS[d.buildingType].toLowerCase()} development | ${s.brandName}`
+  const title = d.seoTitle || `${d.name}, ${d.area}: ${BUILDING_TYPE_LABELS[d.buildingType].toLowerCase()} development by ${s.developerName} | ${s.brandName}`
   const description = d.seoDescription || d.summary
   return pageMetadata({ title, description, path: `/developments/${d.slug}`, siteName: s.brandName, image: data.photos[0] })
 }
@@ -70,25 +71,29 @@ export default async function DevelopmentPage({ params }: { params: Params }) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
-      <section className="relative isolate flex min-h-[82svh] flex-col justify-end overflow-hidden bg-charcoal text-white">
+      <div className="p-2 md:p-3">
+      <section className="hero-frame relative isolate flex min-h-[82svh] flex-col justify-end bg-charcoal text-white">
         {hero ? <ResponsiveImage image={hero} fill priority sizes="100vw" alt="" className="-z-10" /> : null}
-        <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(20_19_17/0.5)_0%,rgb(20_19_17/0.1)_40%,rgb(20_19_17/0.85)_100%)]" />
+        {/* Same scrims as the home hero: readable header on top, readable title on any photo. */}
+        <div aria-hidden className="absolute inset-x-0 top-0 -z-10 h-40 bg-gradient-to-b from-[#06221a]/60 to-transparent" />
+        <div aria-hidden className="absolute inset-0 -z-10 bg-gradient-to-t from-[#06221a]/90 via-[#06221a]/40 to-transparent" />
         <div className="container-page pb-12 pt-32 md:pb-16">
-          <nav aria-label="Breadcrumb" className="text-sm font-semibold text-white/75">
+          <nav aria-label="Breadcrumb" className="text-sm font-medium text-white/80">
             <Link href="/" className="link-underline">Home</Link> <span aria-hidden>/</span>{' '}
             <Link href="/developments" className="link-underline">Developments</Link>
           </nav>
-          <p className="eyebrow reveal mt-6 !text-bronze-light">{d.area}, {d.city} · {BUILDING_TYPE_LABELS[d.buildingType]}</p>
-          <h1 className="reveal reveal-delay-1 mt-4 text-5xl !text-white md:text-7xl">{d.name}</h1>
-          {d.tagline ? <p className="reveal reveal-delay-2 mt-4 max-w-xl text-lg text-white/85">{d.tagline}</p> : null}
+          <p className="reveal mt-6 text-base font-medium text-white/85">{d.area}, {d.city}, {BUILDING_TYPE_LABELS[d.buildingType].toLowerCase()}</p>
+          <h1 className="reveal reveal-delay-1 mt-3 text-5xl !text-white md:text-[5.5rem] md:leading-[0.98]">{d.name}</h1>
+          {d.tagline ? <p className="reveal reveal-delay-2 mt-5 max-w-xl text-lg text-white/85">{d.tagline}</p> : null}
           <div className="reveal reveal-delay-2 mt-8 flex flex-col gap-3 sm:flex-row">
-            {units.length ? <a href="#units" className="btn btn-accent">View {units.length} unit type{units.length === 1 ? '' : 's'}</a> : null}
+            {units.length ? <a href="#units" className="btn btn-honey">View {units.length} unit type{units.length === 1 ? '' : 's'}</a> : null}
             <a href="#inquire" className="btn btn-ghost-light">Book a site visit</a>
           </div>
         </div>
       </section>
+      </div>
 
-      <section aria-label="Key facts" className="border-b border-line bg-paper">
+      <section aria-label="Key facts">
         <dl className="container-page grid grid-cols-2 gap-y-6 py-8 md:grid-cols-3 lg:grid-cols-6">
           {facts.map((f) => (
             <div key={f.label} className="pr-4">
@@ -165,7 +170,7 @@ export default async function DevelopmentPage({ params }: { params: Params }) {
 
           <section className="mt-16" aria-labelledby="loc-heading">
             <h2 id="loc-heading" className="text-3xl md:text-4xl">Location</h2>
-            <p className="mt-3 text-stone">{d.area}, {d.city}{d.addressNote ? ` · ${d.addressNote}` : ''}</p>
+            <p className="mt-3 text-stone"><Link href={`/areas/${areaSlug(d.area)}`} className="font-medium text-bronze underline underline-offset-4">{d.area}</Link>, {d.city}{d.addressNote ? ` · ${d.addressNote}` : ''}</p>
             {lat != null && lng != null ? (
               <div className="mt-6"><LocationMap lat={lat} lng={lng} label={d.name} approximate={d.locationPrecision !== 'exact'} /></div>
             ) : (
@@ -174,7 +179,7 @@ export default async function DevelopmentPage({ params }: { params: Params }) {
           </section>
 
           {d.brochureUrl ? (
-            <section className="mt-16 flex flex-col items-start justify-between gap-5 bg-sand/70 p-8 sm:flex-row sm:items-center" aria-labelledby="docs-heading">
+            <section className="mt-16 flex flex-col items-start justify-between gap-5 rounded-[20px] bg-sand/70 p-8 sm:flex-row sm:items-center" aria-labelledby="docs-heading">
               <div className="flex items-start gap-4">
                 <Icon name="file" size={32} className="shrink-0 text-bronze" />
                 <div>

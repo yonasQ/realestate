@@ -2,6 +2,7 @@ import { connection } from 'next/server'
 import Script from 'next/script'
 import { Footer } from '@/components/site/Footer'
 import { HeaderSlot } from '@/components/site/HeaderSlot'
+import { getAreas } from '@/lib/queries/areas'
 import { getSettings } from '@/lib/queries/settings'
 import { siteGraph } from '@/lib/seo/jsonld'
 import { jsonLd } from '@/lib/seo/site'
@@ -13,14 +14,15 @@ import { jsonLd } from '@/lib/seo/site'
  */
 export default async function SiteLayout({ children }: { children: React.ReactNode }) {
   await connection()
-  const settings = await getSettings()
+  const [settings, areas] = await Promise.all([getSettings(), getAreas()])
+  const areaLinks = areas.map((a) => ({ name: a.name, slug: a.slug }))
   const plausible = process.env.NEXT_PUBLIC_PLAUSIBLE_DOMAIN
   return (
     <>
-      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteGraph(settings)) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(siteGraph(settings, areaLinks.map((a) => a.name))) }} />
       <HeaderSlot brandName={settings.brandName} brandTagline={settings.brandTagline} />
       <main id="main">{children}</main>
-      <Footer settings={settings} />
+      <Footer settings={settings} areas={areaLinks} />
       {plausible ? (
         <Script
           defer

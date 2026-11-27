@@ -1,25 +1,27 @@
 @import 'tailwindcss';
 
 @theme {
-  /* Token names are historical; values are the "morning light" palette. */
-  --color-ivory: #fbfaf7; /* page background: light warm white */
+  /* Token names are historical; values are the "Addis skyline" palette:
+     cool mist canvas, deep forest headings, eucalyptus actions, honey highlight. */
+  --color-ivory: #f5f6f3; /* page background: cool mist, not cream */
   --color-paper: #ffffff; /* raised surfaces */
-  --color-sand: #f2efe9; /* warm stone tint for alternating sections */
-  --color-mint: #e9f2ed; /* soft eucalyptus tint for calls to action */
-  --color-honey-soft: #fbf3e2; /* sunlit tint for neighbourhood and status accents */
-  --color-honey-deep: #8a5a12; /* text on honey-soft */
-  --color-line: #e4e0d8;
-  --color-charcoal: #1f302c; /* headings */
-  --color-ink: #2b3533; /* body text */
-  --color-stone: #5d6763; /* secondary text */
-  --color-bronze: #2a7259; /* eucalyptus accent and buttons */
-  --color-bronze-light: #e3b65b; /* honey, only over dark photo overlays */
-  /* Every text colour above is ≥5:1 on ivory, paper, sand, mint and honey-soft (WCAG AA). */
+  --color-sand: #eceee9; /* quiet tint for alternating sections */
+  --color-mint: #e2eee7; /* eucalyptus tint */
+  --color-honey-soft: #fcf0d6; /* sunlit tint for status accents */
+  --color-honey-deep: #7d520f; /* text on honey-soft */
+  --color-honey: #f2b544; /* the one highlight: primary search action */
+  --color-line: #dde3de;
+  --color-charcoal: #12382b; /* headings: deep forest */
+  --color-ink: #24302c; /* body text */
+  --color-stone: #56615c; /* secondary text */
+  --color-bronze: #236a51; /* eucalyptus accent and buttons */
+  --color-bronze-light: #f2b544; /* honey, over dark photo overlays */
+  /* Every text colour above is >=5:1 on ivory, paper, sand, mint and honey-soft (WCAG AA). */
   --color-success: #2f6b4f;
   --color-danger: #a33a2c;
 
   --font-sans: var(--font-figtree), ui-sans-serif, system-ui, 'Noto Sans Ethiopic', sans-serif;
-  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
+  --font-display: var(--font-bricolage), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --container-page: 84rem;
@@ -40,8 +42,9 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     color: var(--color-charcoal);
-    font-weight: 500;
-    letter-spacing: -0.02em;
+    font-weight: 650;
+    letter-spacing: -0.035em;
+    line-height: 1.08;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
@@ -66,8 +69,8 @@
   .eyebrow {
     font-family: var(--font-sans);
     font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--color-bronze);
+    font-weight: 500;
+    color: var(--color-stone);
   }
 
   .btn {
@@ -93,7 +96,9 @@
   .btn-accent:hover:not(:disabled) { background: var(--color-charcoal); }
   .btn-outline { border-color: var(--color-line); color: var(--color-charcoal); background: var(--color-paper); }
   .btn-outline:hover:not(:disabled) { border-color: var(--color-bronze); color: var(--color-bronze); }
-  .btn-ghost-light { border-color: rgb(255 255 255 / 0.55); color: #fff; }
+  .btn-honey { background: var(--color-honey); color: var(--color-charcoal); }
+  .btn-honey:hover:not(:disabled) { background: #e8a52c; }
+  .btn-ghost-light { border-color: rgb(255 255 255 / 0.55); color: #fff; backdrop-filter: blur(6px); background: rgb(255 255 255 / 0.08); }
   .btn-ghost-light:hover { background: #fff; color: var(--color-charcoal); }
 
   .link-underline {
@@ -135,11 +140,12 @@
   .prose-estate p + p { margin-top: 1.1em; }
 
   /* Soft card: one radius for cards/panels, a smaller one for images inside layouts. */
-  .card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 16px; overflow: hidden; }
-  .rounded-media { border-radius: 12px; overflow: hidden; }
+  .card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 20px; overflow: hidden; }
+  .rounded-media { border-radius: 20px; overflow: hidden; }
 
-  /* Doorway arch used for the home hero photo: a quiet "welcome home" gesture. */
-  .arch { border-radius: 999px 999px 18px 18px; overflow: hidden; }
+  /* Full-bleed photo hero, inset from the viewport edge with generous rounding. */
+  .hero-frame { border-radius: 28px; overflow: hidden; }
+  @media (max-width: 767px) { .hero-frame { border-radius: 22px; } }
 }
 
 @media (prefers-reduced-motion: no-preference) {

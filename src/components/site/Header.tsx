@@ -62,17 +62,28 @@ export function Header({ brandName, brandTagline, overlay = false }: { brandName
         Skip to content
       </a>
       <div className="container-page flex h-[4.5rem] items-center justify-between gap-6">
-        <Link href="/" className="group flex flex-col leading-none" aria-label={`${brandName}, home`}>
-          <span className="font-display text-[1.45rem] tracking-[-0.01em]">{brandName}</span>
-          {brandTagline ? (
-            <span className={`mt-1 hidden text-sm font-semibold sm:block ${transparent ? 'text-white/75' : 'text-bronze'}`}>
-              {brandTagline}
-            </span>
-          ) : null}
+        <Link href="/" className="group flex items-center gap-3 leading-none" aria-label={`${brandName}, home`}>
+          <span
+            aria-hidden
+            className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-xl transition-colors ${transparent ? 'bg-white/15 text-white backdrop-blur-sm' : 'bg-charcoal text-honey'}`}
+          >
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="2" strokeLinejoin="round">
+              <path d="M4 20V10.5L12 4l8 6.5V20" />
+              <path d="M9.5 20v-6h5v6" />
+            </svg>
+          </span>
+          <span className="flex flex-col">
+            <span className="font-display text-[1.35rem] font-bold tracking-[-0.04em]">{brandName}</span>
+            {brandTagline ? (
+              <span className={`mt-0.5 hidden text-xs font-medium sm:block ${transparent ? 'text-white/80' : 'text-stone'}`}>
+                {brandTagline}
+              </span>
+            ) : null}
+          </span>
         </Link>
 
         <nav aria-label="Main" className="hidden lg:block">
-          <ul className="flex items-center gap-8 text-[0.84rem] font-semibold tracking-[0.03em]">
+          <ul className="flex items-center gap-8 text-[0.92rem] font-medium">
             {NAV.map((item) => (
               <li key={item.href}>
                 <Link
@@ -114,7 +125,7 @@ export function Header({ brandName, brandTagline, overlay = false }: { brandName
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  className="flex items-center justify-between border-b border-line py-4 font-display text-[1.75rem] text-charcoal"
+                  className="flex items-center justify-between border-b border-line py-4 font-display text-[1.75rem] font-semibold tracking-[-0.03em] text-charcoal"
                 >
                   {item.label}
                   <Icon name="arrowRight" className="text-bronze" />

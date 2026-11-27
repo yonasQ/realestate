@@ -6,18 +6,21 @@ import { InquirySection } from '@/components/inquiry/InquirySection'
 import { Icon } from '@/components/ui/Icon'
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage'
 import { BUILDING_TYPE_LABELS } from '@/lib/domain'
-import { formatPrice, formatRange } from '@/lib/format'
+import { formatRange } from '@/lib/format'
 import { getFeaturedListings, getListingFacets, getPublicDevelopments } from '@/lib/queries/catalog'
 import { getSettings } from '@/lib/queries/settings'
 import { BUYING_STEPS } from '@/lib/content/buying-steps'
+import { areaSlug } from '@/lib/content/areas'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 
 export async function generateMetadata(): Promise<Metadata> {
-  const s = await getSettings()
-  const title = `${s.brandName} | Apartments & shops by ${s.developerName} in Addis Ababa`
-  const description =
-    'Browse apartments and commercial shops for sale in Temer Properties developments across Sarbet, Aware, Ayat, Piassa and Gelan, Addis Ababa. Request details or book a site viewing.'
+  const [s, facets] = await Promise.all([getSettings(), getListingFacets()])
+  const developer = s.developerName.replace(/ Properties$/, '')
+  const title = `${s.brandName} | ${developer} real estate & apartments for sale in Addis Ababa`
+  const areas = facets.areas.map((a) => a.value)
+  const areaList = areas.length > 1 ? `${areas.slice(0, -1).join(', ')} and ${areas.at(-1)}` : areas.join('')
+  const description = `Buy apartments and commercial shops in ${s.developerName} real estate developments in ${areaList}, Addis Ababa. Compare listings, sizes and delivery dates, then request prices or book a site viewing.`
   return pageMetadata({ title, description, path: '/', siteName: s.brandName, image: s.heroImage })
 }
 
@@ -29,218 +32,207 @@ export default async function HomePage() {
     getPublicDevelopments(),
   ])
   const heroImage = settings.heroImage ?? developments.find((d) => d.cover)?.cover ?? null
-  const spotlight = featured.find((p) => p.cover) ?? featured[0]
   const showcase = developments.filter((d) => d.featured && d.cover).slice(0, 4)
-  const apartmentCount = facets.types.find((t) => t.value === 'apartment')?.count ?? 0
   const shopCount = facets.types.find((t) => t.value === 'shop')?.count ?? 0
+  // One representative photo per neighbourhood, taken from a development in that area.
+  const areaCover = new Map<string, NonNullable<(typeof developments)[number]['cover']>>()
+  for (const d of developments) if (d.cover && !areaCover.has(d.area)) areaCover.set(d.area, d.cover)
+  const bedLabel = (n: number) => (n === 1 ? 'One-bedroom' : n === 2 ? 'Two-bedroom' : n === 3 ? 'Three-bedroom' : `${n}-bedroom`)
 
   return (
     <>
-      {/* Hero: light, with the photo framed in a doorway arch */}
-      <section className="bg-ivory pt-28 md:pt-32">
-        <div className="container-page grid items-end gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="pb-2 lg:col-span-7 lg:pb-16">
-            <p className="eyebrow reveal">New homes from {settings.developerName} in Addis Ababa</p>
-            <h1 className="reveal reveal-delay-1 mt-4 text-[2.7rem] leading-[1.05] sm:text-6xl lg:text-[4.6rem]">
+      {/* Hero: the one bold moment. A full-bleed tower photo with the headline and search docked on it. */}
+      <section className="p-2 md:p-3" aria-labelledby="hero-heading">
+        <div className="hero-frame relative flex min-h-[calc(100svh-1rem)] flex-col justify-end bg-charcoal md:min-h-[min(calc(100svh-1.5rem),56rem)]">
+          {heroImage ? (
+            <ResponsiveImage image={heroImage} fill priority sizes="100vw" alt="" className="object-cover" />
+          ) : null}
+          {/* Scrims keep the white header and headline readable on any photo. */}
+          <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#06221a]/60 to-transparent" />
+          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06221a]/90 via-[#06221a]/35 to-transparent" />
+
+          <div className="container-page relative pb-6 pt-32 md:pb-10">
+            <h1 id="hero-heading" className="reveal max-w-4xl text-[2.9rem] leading-[0.98] text-white sm:text-7xl lg:text-[6.2rem]">
               {settings.heroHeadline}
             </h1>
             {settings.heroSubheadline ? (
-              <p className="reveal reveal-delay-2 mt-6 max-w-xl text-lg leading-relaxed text-stone">{settings.heroSubheadline}</p>
+              <p className="reveal reveal-delay-1 mt-6 max-w-xl text-lg leading-relaxed text-white/85">{settings.heroSubheadline}</p>
             ) : null}
-            <div className="reveal reveal-delay-2 mt-9 flex flex-col gap-3 sm:flex-row">
-              <Link href="/properties" className="btn btn-primary">Explore properties <Icon name="arrowRight" size={18} /></Link>
-              <Link href="/contact?type=viewing" className="btn btn-outline">Book a viewing</Link>
+            {/* Phones get two clear actions; the four-field search is too tall to sit on a phone-sized photo. */}
+            <div className="reveal reveal-delay-2 mt-8 flex flex-col gap-3 md:hidden">
+              <Link href="/properties" className="btn btn-honey">
+                <Icon name="search" size={18} /> Browse {facets.total} properties
+              </Link>
+              <Link href="/contact?type=viewing" className="btn btn-ghost-light">Book a viewing</Link>
             </div>
-            <p className="reveal reveal-delay-3 mt-8 text-sm text-stone">
-              {facets.total} listings across {developments.length} developments in {facets.areas.length} neighbourhoods
-              {apartmentCount && shopCount ? `, from apartments to commercial shops` : ''}.
+            <div className="reveal reveal-delay-2 mt-10 hidden md:block"><QuickSearch facets={facets} /></div>
+            <p className="reveal reveal-delay-3 mt-5 hidden text-sm text-white/80 md:block">
+              {facets.total} listings across {developments.length} developments in {facets.areas.length} neighbourhoods.{' '}
+              <Link href="/contact?type=viewing" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
+                Book a site viewing
+              </Link>
             </p>
           </div>
-          <div className="reveal reveal-delay-1 relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
-            <div className="arch relative aspect-[4/5] bg-sand">
-              {heroImage ? <ResponsiveImage image={heroImage} fill priority sizes="(min-width: 1024px) 40vw, 90vw" alt="" /> : null}
-            </div>
-            {spotlight ? (
-              <Link
-                href={`/properties/${spotlight.slug}`}
-                className="absolute -left-4 bottom-20 hidden w-64 rounded-2xl border border-line bg-paper/95 p-4 shadow-[0_18px_40px_-24px_rgb(31_48_44/0.45)] backdrop-blur-sm transition-colors hover:border-bronze sm:block lg:-left-10"
-              >
-                <span className="text-xs font-semibold text-bronze">Featured home</span>
-                <span className="mt-1 block font-display text-lg leading-snug text-charcoal">{spotlight.title}</span>
-                <span className="mt-1 block text-sm text-stone">
-                  {spotlight.development.area}{spotlight.bedrooms != null ? ` · ${spotlight.bedrooms} bed` : ''}
-                </span>
-                <span className="mt-2 block text-sm font-semibold text-charcoal">{formatPrice(spotlight)}</span>
-              </Link>
-            ) : null}
-          </div>
-        </div>
-        <div className="container-page relative z-10 -mb-10 mt-10 lg:-mt-6">
-          <div className="reveal reveal-delay-3"><QuickSearch facets={facets} /></div>
         </div>
       </section>
 
-      {/* Featured listings */}
-      <section className="container-page pb-20 pt-28 md:pb-28 md:pt-36" aria-labelledby="featured-heading">
+      {/* Featured listings, with the bedroom and shop categories as quick filters */}
+      <section className="container-page py-20 md:py-28" aria-labelledby="featured-heading">
         <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <p className="eyebrow">Selected listings</p>
-            <h2 id="featured-heading" className="mt-3 text-4xl md:text-5xl">Homes and spaces on offer now</h2>
-          </div>
+          <h2 id="featured-heading" className="max-w-2xl text-4xl md:text-[3.4rem]">Homes and spaces on offer now</h2>
           <Link href="/properties" className="link-underline inline-flex items-center gap-2 text-sm font-semibold">
             View all {facets.total} listings <Icon name="arrowRight" size={16} />
           </Link>
         </div>
-        <div className="mt-12 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {featured.map((p) => <PropertyCard key={p.id} property={p} />)}
-        </div>
-      </section>
-
-      {/* Browse by category */}
-      <section className="bg-sand/60 py-20 md:py-24" aria-labelledby="categories-heading">
-        <div className="container-page">
-          <p className="eyebrow">Browse by category</p>
-          <h2 id="categories-heading" className="mt-3 max-w-2xl text-4xl md:text-5xl">Find the right fit for how you live or trade</h2>
-          <ul className="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-4">
+        <nav aria-label="Browse by category" className="mt-8">
+          <ul className="flex flex-wrap gap-2">
             {facets.bedrooms.map((b) => (
               <li key={b.value}>
-                <Link href={`/properties?type=apartment&beds=${b.value >= 4 ? '4%2B' : b.value}`} className="group flex h-full flex-col bg-paper p-7 transition-colors hover:bg-ivory">
-                  <span className="font-display text-5xl text-bronze">{b.value}</span>
-                  <span className="mt-3 text-lg text-charcoal">{b.value === 1 ? 'One-bedroom' : b.value === 2 ? 'Two-bedroom' : b.value === 3 ? 'Three-bedroom' : `${b.value}-bedroom`} apartments</span>
-                  <span className="mt-1 text-sm text-stone">{b.count} listing{b.count === 1 ? '' : 's'}</span>
-                  <Icon name="arrowRight" className="mt-6 transition-transform group-hover:translate-x-1" />
+                <Link
+                  href={`/properties?type=apartment&beds=${b.value >= 4 ? '4%2B' : b.value}`}
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 text-sm font-medium text-charcoal transition-colors hover:border-bronze hover:bg-mint"
+                >
+                  {bedLabel(b.value)} apartments <span className="text-stone">{b.count}</span>
                 </Link>
               </li>
             ))}
             {shopCount ? (
               <li>
-                <Link href="/properties?type=shop" className="group flex h-full flex-col bg-mint p-7 transition-colors hover:bg-[#dfece5]">
-                  <Icon name="building" size={44} className="text-bronze" />
-                  <span className="mt-3 text-lg text-charcoal">Commercial shops</span>
-                  <span className="mt-1 text-sm text-stone">{shopCount} listing{shopCount === 1 ? '' : 's'} in Piassa and Gelan</span>
-                  <Icon name="arrowRight" className="mt-6 transition-transform group-hover:translate-x-1" />
+                <Link
+                  href="/properties?type=shop"
+                  className="inline-flex min-h-11 items-center gap-2 rounded-full border border-line bg-paper px-4 text-sm font-medium text-charcoal transition-colors hover:border-bronze hover:bg-mint"
+                >
+                  Commercial shops <span className="text-stone">{shopCount}</span>
                 </Link>
               </li>
             ) : null}
           </ul>
+        </nav>
+        <div className="mt-12 grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
+          {featured.map((p) => <PropertyCard key={p.id} property={p} />)}
         </div>
       </section>
 
       {/* Developments showcase */}
       {showcase.length ? (
-        <section className="container-page py-20 md:py-28" aria-labelledby="dev-heading">
-          <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div>
-              <p className="eyebrow">Developments</p>
-              <h2 id="dev-heading" className="mt-3 text-4xl md:text-5xl">Buildings worth knowing</h2>
+        <section className="bg-paper py-20 md:py-28" aria-labelledby="dev-heading">
+          <div className="container-page">
+            <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+              <div>
+                <h2 id="dev-heading" className="text-4xl md:text-[3.4rem]">Buildings worth knowing</h2>
+                <p className="mt-4 max-w-xl leading-relaxed text-stone">Every development is by {settings.developerName}. Compare locations, unit sizes and delivery estimates before you visit.</p>
+              </div>
+              <Link href="/developments" className="link-underline inline-flex items-center gap-2 text-sm font-semibold">
+                All {developments.length} developments <Icon name="arrowRight" size={16} />
+              </Link>
             </div>
-            <Link href="/developments" className="link-underline inline-flex items-center gap-2 text-sm font-semibold">
-              All {developments.length} developments <Icon name="arrowRight" size={16} />
-            </Link>
-          </div>
-          <div className="mt-12 grid gap-x-8 gap-y-14 md:grid-cols-2">
-            {showcase.map((d, i) => (
-              <article key={d.slug} className={`group relative ${i % 2 === 1 ? 'md:mt-24' : ''}`}>
-                <div className="img-zoom rounded-media relative aspect-[4/5] bg-sand sm:aspect-[5/4] md:aspect-[4/5]">
-                  <ResponsiveImage image={d.cover!} fill sizes="(min-width: 768px) 50vw, 100vw" alt="" />
-                </div>
-                <div className="mt-6 flex items-start justify-between gap-6">
-                  <div>
-                    <p className="text-sm font-semibold text-bronze">
-                      {d.area} · {BUILDING_TYPE_LABELS[d.buildingType]}
-                    </p>
-                    <h3 className="mt-2 text-3xl">
-                      <Link href={`/developments/${d.slug}`} className="after:absolute after:inset-0">{d.name}</Link>
-                    </h3>
-                    <p className="mt-3 max-w-md text-[0.95rem] leading-relaxed text-stone">{d.summary}</p>
+            <div className="mt-12 grid gap-6 md:grid-cols-2">
+              {showcase.map((d) => (
+                <article key={d.slug} className="group relative">
+                  <div className="img-zoom rounded-media relative aspect-[4/5] bg-sand sm:aspect-[4/3]">
+                    <ResponsiveImage image={d.cover!} fill sizes="(min-width: 768px) 50vw, 100vw" alt="" />
+                    <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06221a]/85 via-[#06221a]/20 to-transparent" />
+                    <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 md:p-8">
+                      <div className="text-white">
+                        <p className="text-sm font-medium text-white/85">{d.area}, {BUILDING_TYPE_LABELS[d.buildingType].toLowerCase()}</p>
+                        <h3 className="mt-1 text-3xl text-white md:text-4xl">
+                          <Link href={`/developments/${d.slug}`} className="after:absolute after:inset-0 after:rounded-[20px]">{d.name}</Link>
+                        </h3>
+                      </div>
+                      <span className="hidden h-12 w-12 shrink-0 items-center justify-center rounded-full bg-white text-charcoal transition-colors group-hover:bg-honey sm:flex" aria-hidden>
+                        <Icon name="arrowRight" size={18} />
+                      </span>
+                    </div>
                   </div>
-                  <span className="mt-2 hidden h-12 w-12 shrink-0 items-center justify-center rounded-full border border-charcoal transition-colors group-hover:bg-charcoal group-hover:text-white sm:flex" aria-hidden>
-                    <Icon name="arrowRight" size={18} />
-                  </span>
-                </div>
-                <dl className="mt-5 flex flex-wrap gap-x-8 gap-y-2 text-sm">
-                  {d.buildingConfig ? <div><dt className="sr-only">Configuration</dt><dd>{d.buildingConfig}</dd></div> : null}
-                  {formatRange(d.unitSizeMin, d.unitSizeMax) ? <div><dt className="sr-only">Unit sizes</dt><dd>{formatRange(d.unitSizeMin, d.unitSizeMax)}</dd></div> : null}
-                  {d.deliveryEstimate ? <div><dt className="sr-only">Delivery</dt><dd>{d.deliveryEstimate}</dd></div> : null}
-                </dl>
-              </article>
-            ))}
+                  <dl className="mt-4 flex flex-wrap gap-x-6 gap-y-1 px-1 text-sm text-stone">
+                    {d.buildingConfig ? <div><dt className="sr-only">Configuration</dt><dd>{d.buildingConfig}</dd></div> : null}
+                    {formatRange(d.unitSizeMin, d.unitSizeMax) ? <div><dt className="sr-only">Unit sizes</dt><dd>{formatRange(d.unitSizeMin, d.unitSizeMax)}</dd></div> : null}
+                    {d.deliveryEstimate ? <div><dt className="sr-only">Delivery</dt><dd>Delivery {d.deliveryEstimate}</dd></div> : null}
+                  </dl>
+                </article>
+              ))}
+            </div>
           </div>
         </section>
       ) : null}
 
-      {/* Neighbourhoods */}
-      <section className="bg-honey-soft py-20 md:py-24" aria-labelledby="areas-heading">
-        <div className="container-page grid gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-4">
-            <p className="eyebrow !text-honey-deep">Neighbourhoods</p>
-            <h2 id="areas-heading" className="mt-3 text-4xl md:text-5xl">Across Addis Ababa</h2>
-            <p className="mt-5 max-w-sm leading-relaxed text-stone">
-              From the diplomatic quarter around Sarbet to the established streets of Piassa and the growing eastern district of Ayat, each area offers a different pace of city life.
-            </p>
-          </div>
-          <ul className="grid gap-3 sm:grid-cols-2 lg:col-span-8 lg:grid-cols-3">
-            {facets.areas.map((a) => (
+      {/* Neighbourhoods as photo tiles */}
+      <section className="container-page py-20 md:py-28" aria-labelledby="areas-heading">
+        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
+          <h2 id="areas-heading" className="text-4xl md:text-[3.4rem] lg:col-span-6">Pick the part of Addis that fits your life</h2>
+          <p className="max-w-md leading-relaxed text-stone lg:col-span-5 lg:col-start-8">
+            From the diplomatic quarter around Sarbet to the established streets of Piassa and the growing eastern district of Ayat.
+          </p>
+        </div>
+        <ul className="mt-12 grid grid-cols-2 gap-3 md:gap-4 lg:grid-cols-3">
+          {facets.areas.map((a) => {
+            const cover = areaCover.get(a.value)
+            return (
               <li key={a.value}>
-                <Link href={`/properties?area=${encodeURIComponent(a.value)}`} className="group flex h-full items-center justify-between rounded-2xl border border-[#efe2c4] bg-paper p-6 transition-colors hover:border-honey-deep/40">
-                  <span>
-                    <span className="block font-display text-2xl text-charcoal">{a.value}</span>
-                    <span className="mt-1 block text-sm text-stone">{a.count} listing{a.count === 1 ? '' : 's'}</span>
+                <Link
+                  href={`/areas/${areaSlug(a.value)}`}
+                  className="img-zoom rounded-media group relative flex aspect-[4/3] items-end bg-charcoal p-4 md:p-6"
+                >
+                  {cover ? <ResponsiveImage image={cover} fill sizes="(min-width: 1024px) 33vw, 50vw" alt="" /> : null}
+                  <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06221a]/85 via-[#06221a]/25 to-transparent" />
+                  <span className="relative text-white">
+                    <span className="block font-display text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{a.value}</span>
+                    <span className="mt-0.5 block text-sm text-white/85">{a.count} listing{a.count === 1 ? '' : 's'}</span>
                   </span>
-                  <Icon name="arrowRight" className="text-honey-deep transition-transform group-hover:translate-x-1" />
                 </Link>
               </li>
-            ))}
-          </ul>
-        </div>
+            )
+          })}
+        </ul>
       </section>
 
       {/* Value proposition, grounded in listed amenities */}
       <ValueSection developments={developments.length} />
 
-      {/* How buying works: a real sequence, so the steps are numbered */}
-      <section className="bg-mint py-20 md:py-24" aria-labelledby="steps-heading">
-        <div className="container-page">
-          <p className="eyebrow">How buying works</p>
-          <h2 id="steps-heading" className="mt-3 max-w-2xl text-4xl md:text-5xl">From first question to your keys</h2>
-          <ol className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {BUYING_STEPS.map((step, i) => (
-              <li key={step.title} className="card p-6">
-                <span className="flex h-9 w-9 items-center justify-center rounded-full bg-bronze text-sm font-semibold text-white" aria-hidden>{i + 1}</span>
-                <h3 className="mt-5 text-xl">{step.title}</h3>
-                <p className="mt-3 text-[0.95rem] leading-relaxed text-stone">{step.text}</p>
-              </li>
-            ))}
-          </ol>
-          <Link href="/contact?type=viewing" className="btn btn-primary mt-10">Book a viewing</Link>
+      {/* How buying works: a real sequence, so the steps are numbered on a timeline */}
+      <section className="container-page py-20 md:py-28" aria-labelledby="steps-heading">
+        <div className="flex flex-col justify-between gap-6 md:flex-row md:items-end">
+          <h2 id="steps-heading" className="max-w-2xl text-4xl md:text-[3.4rem]">From first question to your keys</h2>
+          <Link href="/contact?type=viewing" className="btn btn-primary self-start md:self-auto">Book a viewing</Link>
         </div>
+        <ol className="relative mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
+          <span aria-hidden className="absolute left-0 right-0 top-[1.2rem] hidden h-px bg-line lg:block" />
+          {BUYING_STEPS.map((step, i) => (
+            <li key={step.title} className="relative">
+              <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-charcoal font-display text-base font-semibold text-honey ring-8 ring-ivory" aria-hidden>{i + 1}</span>
+              <h3 className="mt-6 text-xl font-semibold tracking-[-0.025em]">{step.title}</h3>
+              <p className="mt-3 text-[0.95rem] leading-relaxed text-stone">{step.text}</p>
+            </li>
+          ))}
+        </ol>
       </section>
 
       {/* Realtor introduction */}
-      <section className="container-page grid items-center gap-12 py-20 md:py-28 lg:grid-cols-12" aria-labelledby="realtor-heading">
-        <div className="lg:col-span-5">
-          {settings.realtorPhoto ? (
-            <div className="rounded-media relative aspect-[4/5] bg-sand">
-              <ResponsiveImage image={settings.realtorPhoto} fill sizes="(min-width: 1024px) 40vw, 100vw" />
+      <section className="bg-mint" aria-labelledby="realtor-heading">
+        <div className="container-page grid items-center gap-12 py-20 md:py-28 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            {settings.realtorPhoto ? (
+              <div className="rounded-media relative aspect-[4/5] bg-sand">
+                <ResponsiveImage image={settings.realtorPhoto} fill sizes="(min-width: 1024px) 40vw, 100vw" />
+              </div>
+            ) : (
+              <div className="flex aspect-[4/5] flex-col justify-end rounded-[20px] bg-charcoal p-10">
+                <p className="font-display text-7xl font-bold leading-none text-honey">“</p>
+                <p className="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] text-white">
+                  One point of contact from your first question to the day you receive your keys.
+                </p>
+              </div>
+            )}
+          </div>
+          <div className="lg:col-span-6 lg:col-start-7">
+            <h2 id="realtor-heading" className="text-4xl md:text-[3.4rem]">{settings.realtorName ?? 'Personal guidance, start to finish'}</h2>
+            {settings.realtorTitle ? <p className="mt-4 text-sm font-semibold text-bronze">{settings.realtorTitle}</p> : null}
+            <p className="mt-6 text-lg leading-relaxed text-ink">{settings.realtorBio ?? 'I help buyers compare Temer Properties developments side by side, arrange site visits, and get clear answers from the developer on pricing, payment plans and delivery.'}</p>
+            <p className="mt-4 leading-relaxed text-stone">{settings.relationshipStatement}</p>
+            <div className="mt-8 flex flex-col gap-3 sm:flex-row">
+              <Link href="/contact?type=viewing" className="btn btn-primary">Book a viewing</Link>
+              <Link href="/about" className="btn btn-outline">How I work</Link>
             </div>
-          ) : (
-            <div className="flex aspect-[4/5] flex-col justify-end rounded-2xl bg-sand p-10">
-              <p className="font-display text-6xl leading-none text-bronze">“</p>
-              <p className="mt-4 font-display text-2xl leading-snug text-charcoal">
-                One point of contact from your first question to the day you receive your keys.
-              </p>
-            </div>
-          )}
-        </div>
-        <div className="lg:col-span-6 lg:col-start-7">
-          <p className="eyebrow">Your realtor</p>
-          <h2 id="realtor-heading" className="mt-3 text-4xl md:text-5xl">{settings.realtorName ?? 'Personal guidance, start to finish'}</h2>
-          {settings.realtorTitle ? <p className="mt-3 text-sm font-semibold text-stone">{settings.realtorTitle}</p> : null}
-          <p className="mt-6 text-lg leading-relaxed text-ink">{settings.realtorBio ?? 'I help buyers compare Temer Properties developments side by side, arrange site visits, and get clear answers from the developer on pricing, payment plans and delivery.'}</p>
-          <p className="mt-4 leading-relaxed text-stone">{settings.relationshipStatement}</p>
-          <div className="mt-8 flex flex-col gap-3 sm:flex-row">
-            <Link href="/about" className="btn btn-outline">How I work</Link>
-            <Link href="/contact?type=viewing" className="btn btn-primary">Book a viewing</Link>
           </div>
         </div>
       </section>
@@ -263,15 +255,14 @@ function ValueSection({ developments }: { developments: number }) {
     { icon: 'clock' as const, title: 'Published delivery timelines', text: 'Each development carries the developer’s own estimated delivery period, which I confirm in writing before you commit.' },
   ]
   return (
-    <section className="bg-paper py-20 md:py-24" aria-labelledby="value-heading">
+    <section className="bg-paper py-20 md:py-28" aria-labelledby="value-heading">
       <div className="container-page">
-        <p className="eyebrow">Why these properties</p>
-        <h2 id="value-heading" className="mt-3 max-w-3xl text-4xl md:text-5xl">Modern buildings in central and growing districts</h2>
+        <h2 id="value-heading" className="max-w-3xl text-4xl md:text-[3.4rem]">Modern buildings in central and growing districts</h2>
         <div className="mt-14 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {points.map((p) => (
             <div key={p.title}>
-              <Icon name={p.icon} size={30} className="text-bronze" />
-              <h3 className="mt-5 text-xl">{p.title}</h3>
+              <span className="flex h-12 w-12 items-center justify-center rounded-2xl bg-mint text-bronze"><Icon name={p.icon} size={24} /></span>
+              <h3 className="mt-5 text-xl font-semibold tracking-[-0.025em]">{p.title}</h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-stone">{p.text}</p>
             </div>
           ))}

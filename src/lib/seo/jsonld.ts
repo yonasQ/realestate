@@ -1,6 +1,7 @@
 import type { PublicSettings } from '@/lib/queries/settings'
 import type { Availability } from '@/lib/domain'
 import { absoluteUrl } from '@/lib/seo/site'
+import { areaSlug } from '@/lib/content/areas'
 
 export const ORG_ID = () => `${absoluteUrl('/')}#organization`
 export const WEBSITE_ID = () => `${absoluteUrl('/')}#website`
@@ -28,12 +29,13 @@ function compact<T extends Record<string, unknown>>(o: T): T {
 }
 
 /** Site-wide entities: the realtor business and the website (with sitelinks search action). */
-export function siteGraph(s: PublicSettings, logoUrl?: string) {
+export function siteGraph(s: PublicSettings, areas: string[] = [], logoUrl?: string) {
   const sameAs = Object.values(s.social ?? {}).filter((u): u is string => typeof u === 'string' && /^https?:\/\//.test(u))
   const org = compact({
     '@type': 'RealEstateAgent',
     '@id': ORG_ID(),
     name: s.brandName,
+    alternateName: `${s.brandName} Real Estate`,
     description: s.brandTagline ?? undefined,
     url: absoluteUrl('/'),
     logo: logoUrl,
@@ -43,7 +45,11 @@ export function siteGraph(s: PublicSettings, logoUrl?: string) {
     address: s.officeAddress
       ? { '@type': 'PostalAddress', streetAddress: s.officeAddress, addressLocality: 'Addis Ababa', addressCountry: 'ET' }
       : undefined,
-    areaServed: { '@type': 'City', name: 'Addis Ababa' },
+    areaServed: [
+      { '@type': 'City', name: 'Addis Ababa' },
+      ...areas.map((name) => ({ '@type': 'Place', name: `${name}, Addis Ababa`, url: absoluteUrl(`/areas/${areaSlug(name)}`) })),
+    ],
+    knowsAbout: [`${s.developerName} developments`, 'Apartments for sale in Addis Ababa', 'Commercial shops for sale in Addis Ababa', 'Real estate in Addis Ababa'],
     openingHours: s.officeHours ?? undefined,
     sameAs: sameAs.length ? sameAs : undefined,
   })

@@ -1,13 +1,13 @@
 import type { Metadata, Viewport } from 'next'
-import { Figtree, Newsreader } from 'next/font/google'
+import { Bricolage_Grotesque, Figtree } from 'next/font/google'
 import { siteUrl } from '@/lib/seo/site'
 import './globals.css'
 
-const newsreader = Newsreader({
+const bricolage = Bricolage_Grotesque({
   subsets: ['latin'],
-  variable: '--font-newsreader',
+  variable: '--font-bricolage',
   display: 'swap',
-  axes: ['opsz'],
+  axes: ['opsz', 'wdth'],
 })
 const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' })
 
@@ -22,14 +22,14 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#f7f8f6',
+  themeColor: '#f5f6f3',
   width: 'device-width',
   initialScale: 1,
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${newsreader.variable} ${figtree.variable}`}>
+    <html lang="en" className={`${bricolage.variable} ${figtree.variable}`}>
       <body className="min-h-dvh">{children}</body>
     </html>
   )
