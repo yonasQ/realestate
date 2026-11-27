@@ -1,7 +1,9 @@
 # syntax=docker/dockerfile:1.7
 # ---- Base ------------------------------------------------------------------
 FROM node:22-bookworm-slim AS base
-ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1
+# COREPACK_HOME outside /root so the non-root tools user reuses the pinned pnpm
+# instead of downloading it from npm (with an interactive prompt) on every run.
+ENV PNPM_HOME=/pnpm PATH=/pnpm:$PATH NEXT_TELEMETRY_DISABLED=1 COREPACK_HOME=/corepack
 RUN corepack enable && corepack prepare pnpm@9.12.0 --activate
 WORKDIR /app
 

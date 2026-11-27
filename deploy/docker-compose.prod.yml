@@ -91,9 +91,15 @@ services:
       PGDATABASE: ${POSTGRES_DB:-realtor}
     volumes:
       - ../backups:/backups
-      - media:/media:ro
-    entrypoint: ["/bin/sh", "-c", "while true; do ts=$$(date +%Y%m%d-%H%M); pg_dump -Fc -f /backups/db-$$ts.dump && tar -czf /backups/media-$$ts.tgz -C /media . && find /backups -type f -mtime +14 -delete; sleep 86400; done"]
-    depends_on: { db: { condition: service_healthy } }
+      # Mount at a path absent from this image: Docker seeds an empty named volume from the
+      # first container that mounts it, so /media (alpine's cdrom/floppy/usb, root-owned) would
+      # make the volume unwritable for the app.
+      - media:/srv/media:ro
+    entrypoint: ["/bin/sh", "-c", "while true; do ts=$$(date +%Y%m%d-%H%M); pg_dump -Fc -f /backups/db-$$ts.dump && tar -czf /backups/media-$$ts.tgz -C /srv/media . && find /backups -type f -mtime +14 -delete; sleep 86400; done"]
+    # Start after the app so the app (which owns /data/storage as node) seeds the media volume.
+    depends_on:
+      db: { condition: service_healthy }
+      app: { condition: service_started }
     networks: [internal]
 
 volumes:
