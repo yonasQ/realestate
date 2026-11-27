@@ -5,7 +5,8 @@ The site works end to end today. Inquiries are stored and visible in `/admin` ev
 ## Blocking before public launch
 
 - [ ] **Your identity** (Admin → Site settings): name, title, short professional introduction, portrait photo. Until set, the site uses neutral wording and shows no name. Don't add licences, years of experience, awards or sales figures you can't evidence.
-- [ ] **Brand name and domain.** "Addis Homes" is a placeholder default; choose your real brand and register the domain.
+- [x] **Brand name.** "Temer Homes", used with Temer Properties' written permission (keep a copy; it should confirm the domain stays yours).
+- [ ] **Domain.** Register `temerhomes.com` (privacy + auto-renew on) and point it at the server.
 - [ ] **Your contact details**: business phone, WhatsApp number, email, Telegram (optional), office address and hours. These switch on the call and WhatsApp buttons. Until then, the developer's sales office is shown, clearly labelled as Temer's.
 - [ ] **Written confirmation from Temer Properties** that you are authorised to market these developments and to reuse their published renders, plans and brochure. The relationship statement on the site says you represent them and are not the developer; adjust its wording to match the agreement exactly.
 - [ ] **Notification channel**: `INQUIRY_NOTIFY_EMAIL` + SMTP credentials (Google Workspace, Zoho, Postmark, Mailgun…) and/or a CRM webhook. Send a test inquiry after configuring.

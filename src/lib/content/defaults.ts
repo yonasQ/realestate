@@ -5,7 +5,7 @@
  */
 export const DEFAULT_SITE_SETTINGS = {
   id: 1,
-  brandName: 'Addis Homes',
+  brandName: 'Temer Homes',
   brandTagline: 'Realtor for Temer Properties developments',
   realtorName: null,
   realtorTitle: 'Realtor representing Temer Properties developments',

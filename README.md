@@ -1,8 +1,8 @@
-# Addis Homes: realtor website for Temer Properties developments
+# Temer Homes: realtor website for Temer Properties developments
 
 A production web application for a realtor marketing **Temer Properties** developments in Addis Ababa: property discovery, development showcases, inquiry and viewing requests with a reliable delivery pipeline, and a secure admin area for managing listings, images, inquiries and site content.
 
-> The brand name "Addis Homes" is a placeholder default. Change it in **Admin → Site settings**. See [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md) for everything needed before going live.
+> The brand name is "Temer Homes" (used with Temer Properties' written permission). Change it in **Admin → Site settings**. See [docs/LAUNCH_CHECKLIST.md](docs/LAUNCH_CHECKLIST.md) for everything needed before going live.
 
 ## Stack
 
