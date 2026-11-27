@@ -10,9 +10,9 @@ export default async function AdminDevelopments() {
         <h1 className="text-4xl">Developments</h1>
         <Link href="/admin/developments/new" className="btn btn-primary min-h-10">New development</Link>
       </div>
-      <div className="overflow-x-auto border border-line bg-paper">
+      <div className="overflow-x-auto rounded-2xl border border-line bg-paper">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-line text-xs uppercase tracking-[0.08em] text-stone"><tr><th className="p-3" /><th className="p-3">Name</th><th className="p-3">Area</th><th className="p-3">Listings</th><th className="p-3">Status</th><th className="p-3">Review</th></tr></thead>
+          <thead className="border-b border-line text-xs text-stone"><tr><th className="p-3" /><th className="p-3">Name</th><th className="p-3">Area</th><th className="p-3">Listings</th><th className="p-3">Status</th><th className="p-3">Review</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.id} className="border-b border-line/60 last:border-0 hover:bg-ivory">

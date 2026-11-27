@@ -10,7 +10,7 @@ export default async function LoginPage() {
   if (await getSession()) redirect('/admin')
   return (
     <main className="flex min-h-dvh items-center justify-center bg-sand/50 px-4">
-      <div className="w-full max-w-sm bg-paper p-8 shadow-[0_0_0_1px_var(--color-line)]">
+      <div className="w-full max-w-sm rounded-2xl border border-line bg-paper p-8">
         <p className="eyebrow">Admin</p>
         <h1 className="mt-2 text-3xl">Sign in</h1>
         <p className="mt-2 text-sm text-stone">Authorised staff only.</p>

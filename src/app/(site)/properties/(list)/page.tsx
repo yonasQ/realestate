@@ -67,7 +67,7 @@ export default async function PropertiesPage({ searchParams }: { searchParams: S
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <section className="bg-ivory pb-8 pt-32 md:pt-36">
         <div className="container-page">
-          <nav aria-label="Breadcrumb" className="text-xs font-semibold uppercase tracking-[0.14em] text-stone">
+          <nav aria-label="Breadcrumb" className="text-sm font-semibold text-stone">
             <Link href="/" className="link-underline">Home</Link> <span aria-hidden>/</span> Properties
           </nav>
           <h1 className="mt-4 text-4xl md:text-6xl">{headline(filters)}</h1>
@@ -81,7 +81,7 @@ export default async function PropertiesPage({ searchParams }: { searchParams: S
         <ResultsRegion>
           <section className="container-page py-10 md:py-14" aria-labelledby="results-heading">
             <div className="flex flex-col gap-4 md:flex-row md:items-center md:justify-between">
-              <h2 id="results-heading" className="font-sans text-sm font-semibold uppercase tracking-[0.14em] text-stone" aria-live="polite">
+              <h2 id="results-heading" className="font-sans text-sm font-semibold text-stone" aria-live="polite">
                 {result.total} {result.total === 1 ? 'property' : 'properties'}
                 {result.pageCount > 1 ? ` · page ${result.page} of ${result.pageCount}` : ''}
               </h2>
@@ -134,7 +134,7 @@ function Pagination({ filters, page, pageCount }: { filters: ListingFilters; pag
     <nav aria-label="Pagination" className="mt-12 flex items-center justify-center gap-2">
       {page > 1 ? <Link href={href(page - 1)} className="btn btn-outline min-h-11 px-4" rel="prev"><Icon name="arrowLeft" size={16} /><span className="sr-only">Previous page</span></Link> : null}
       {Array.from({ length: pageCount }, (_, i) => i + 1).map((p) => (
-        <Link key={p} href={href(p)} aria-current={p === page ? 'page' : undefined} className={`flex h-11 w-11 items-center justify-center text-sm font-semibold ${p === page ? 'bg-charcoal text-white' : 'border border-line bg-paper hover:border-charcoal'}`}>
+        <Link key={p} href={href(p)} aria-current={p === page ? 'page' : undefined} className={`flex h-11 w-11 items-center justify-center rounded-full text-sm font-semibold ${p === page ? 'bg-bronze text-white' : 'border border-line bg-paper hover:border-bronze'}`}>
           {p}
         </Link>
       ))}

@@ -42,7 +42,7 @@ export default async function DevelopmentsPage({ searchParams }: { searchParams:
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
       <section className="pb-10 pt-32 md:pt-36">
         <div className="container-page">
-          <nav aria-label="Breadcrumb" className="text-xs font-semibold uppercase tracking-[0.14em] text-stone">
+          <nav aria-label="Breadcrumb" className="text-sm font-semibold text-stone">
             <Link href="/" className="link-underline">Home</Link> <span aria-hidden>/</span> Developments
           </nav>
           <h1 className="mt-4 max-w-4xl text-4xl md:text-6xl">Developments by Temer Properties</h1>
@@ -50,10 +50,10 @@ export default async function DevelopmentsPage({ searchParams }: { searchParams:
             A development is a whole building project; each one contains several unit types you can buy. Compare buildings here, then open a development to see its units, plans and timeline.
           </p>
           <ul className="mt-8 flex flex-wrap gap-2" aria-label="Filter by building type">
-            <li><Link href="/developments" scroll={false} aria-current={!filter ? 'page' : undefined} className={`chip min-h-10 px-4 ${!filter ? '!border-charcoal !bg-charcoal !text-white' : 'hover:border-charcoal'}`}>All ({all.length})</Link></li>
+            <li><Link href="/developments" scroll={false} aria-current={!filter ? 'page' : undefined} className={`chip min-h-10 px-4 ${!filter ? '!border-bronze !bg-bronze !text-white' : 'hover:border-bronze'}`}>All ({all.length})</Link></li>
             {typesPresent.map((t) => (
               <li key={t}>
-                <Link href={`/developments?type=${t}`} scroll={false} aria-current={filter === t ? 'page' : undefined} className={`chip min-h-10 px-4 ${filter === t ? '!border-charcoal !bg-charcoal !text-white' : 'hover:border-charcoal'}`}>
+                <Link href={`/developments?type=${t}`} scroll={false} aria-current={filter === t ? 'page' : undefined} className={`chip min-h-10 px-4 ${filter === t ? '!border-bronze !bg-bronze !text-white' : 'hover:border-bronze'}`}>
                   {BUILDING_TYPE_LABELS[t]} ({all.filter((d) => d.buildingType === t).length})
                 </Link>
               </li>
@@ -71,7 +71,7 @@ export default async function DevelopmentsPage({ searchParams }: { searchParams:
                   {d.cover ? <ResponsiveImage image={d.cover} fill priority={i === 0} sizes="(min-width: 1280px) 30vw, (min-width: 768px) 50vw, 100vw" alt="" /> : null}
                   <span className="chip absolute left-3 top-3 !border-transparent bg-paper/95">{BUILDING_TYPE_LABELS[d.buildingType]}</span>
                 </div>
-                <p className="mt-5 text-xs font-semibold uppercase tracking-[0.16em] text-bronze">{d.area}, {d.city}</p>
+                <p className="mt-5 text-sm font-semibold text-bronze">{d.area}, {d.city}</p>
                 <h2 className="mt-2 text-3xl">
                   <Link href={`/developments/${d.slug}`} className="after:absolute after:inset-0">{d.name}</Link>
                 </h2>

@@ -63,7 +63,7 @@ export function DevelopmentForm({ development: d }: { development: Development |
         <TextField name="sourceUrl" label="Source URL" defaultValue={v('sourceUrl', d?.sourceUrl)} error={e.sourceUrl} type="url" className="sm:col-span-2" />
         <TextArea name="reviewNotes" label="Review notes" defaultValue={v('reviewNotes', d?.reviewNotes)} error={e.reviewNotes} rows={3} className="sm:col-span-2" />
       </Fieldset>
-      <div className="sticky bottom-0 flex items-center gap-4 border-t border-line bg-[#f3eee5]/95 py-4 backdrop-blur-sm">
+      <div className="sticky bottom-0 flex items-center gap-4 border-t border-line bg-ivory/95 py-4 backdrop-blur-sm">
         <button type="submit" className="btn btn-primary" disabled={pending}>{pending ? 'Saving…' : d ? 'Save development' : 'Create draft'}</button>
         {state.error ? <span className="text-sm text-danger">{state.error}</span> : null}
       </div>

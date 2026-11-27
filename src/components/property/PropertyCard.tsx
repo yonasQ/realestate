@@ -9,7 +9,7 @@ export function PropertyCard({ property: p, priority = false, sizes }: { propert
   const size = formatSize(p)
   const price = formatPrice(p)
   return (
-    <article className="group relative flex flex-col bg-paper shadow-[0_0_0_1px_var(--color-line)] transition-shadow duration-300 hover:shadow-[0_0_0_1px_var(--color-line),0_18px_40px_-24px_rgb(29_28_26/0.45)]">
+    <article className="card group relative flex flex-col transition-colors duration-300 hover:border-[#b9c6bf]">
       <div className="img-zoom relative aspect-[4/3] overflow-hidden bg-sand">
         {p.cover ? (
           <ResponsiveImage
@@ -25,12 +25,12 @@ export function PropertyCard({ property: p, priority = false, sizes }: { propert
         <div className="absolute left-3 top-3 flex flex-wrap gap-2">
           <span className="chip !border-transparent bg-paper/95">{PROPERTY_TYPE_LABELS[p.propertyType]}</span>
           {p.availability !== 'available' ? (
-            <span className="chip !border-transparent !bg-charcoal !text-white">{AVAILABILITY_LABELS[p.availability]}</span>
+            <span className="chip !border-transparent !bg-honey-soft !text-honey-deep">{AVAILABILITY_LABELS[p.availability]}</span>
           ) : null}
         </div>
       </div>
       <div className="flex flex-1 flex-col p-5 sm:p-6">
-        <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.14em] text-bronze">
+        <p className="flex items-center gap-1.5 text-sm font-semibold text-bronze">
           <Icon name="pin" size={14} />
           {p.development.area}, {p.development.city}
         </p>
@@ -39,7 +39,7 @@ export function PropertyCard({ property: p, priority = false, sizes }: { propert
             {p.title}
           </Link>
         </h3>
-        <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-stone" aria-label="Key specifications">
+        <ul className="mb-5 mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-stone" aria-label="Key specifications">
           {p.bedrooms != null ? (
             <li className="flex items-center gap-1.5"><Icon name="bed" size={18} />{p.bedrooms} bed</li>
           ) : null}
@@ -48,9 +48,9 @@ export function PropertyCard({ property: p, priority = false, sizes }: { propert
           ) : null}
           {size ? <li className="flex items-center gap-1.5"><Icon name="area" size={18} />{size}</li> : null}
         </ul>
-        <div className="mt-auto flex items-end justify-between gap-4 border-t border-line pt-4 mt-5">
+        <div className="mt-auto flex items-end justify-between gap-4 border-t border-line pt-4">
           <p className={`text-sm font-semibold ${price === 'Price on request' ? 'text-stone' : 'text-charcoal'}`}>{price}</p>
-          <span className="flex items-center gap-1 text-xs font-semibold uppercase tracking-[0.14em] text-charcoal transition-transform duration-300 group-hover:translate-x-1" aria-hidden>
+          <span className="flex items-center gap-1 text-sm font-semibold text-charcoal transition-transform duration-300 group-hover:translate-x-1" aria-hidden>
             View <Icon name="arrowRight" size={16} />
           </span>
         </div>

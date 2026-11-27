@@ -20,7 +20,7 @@ export default async function EditProperty({ params, searchParams }: { params: P
         {property.status === 'published' ? <Link href={`/properties/${property.slug}`} target="_blank" className="text-sm underline">View live ↗</Link> : null}
       </div>
       {created ? <p role="status" className="border border-success/40 bg-success/5 p-3 text-sm text-success">Draft created. Add images below, then set the status to published.</p> : null}
-      {property.reviewNotes ? <p className="border-l-4 border-bronze bg-paper p-4 text-sm"><strong>Review notes:</strong> {property.reviewNotes}</p> : null}
+      {property.reviewNotes ? <p className="border-l-4 border-bronze rounded-r-xl bg-paper p-4 text-sm"><strong>Review notes:</strong> {property.reviewNotes}</p> : null}
       <ImageManager entity="property" ownerId={property.id} images={images} coverMediaId={property.coverMediaId} defaultAlt={property.title} />
       <PropertyForm property={property} developments={developments} />
     </div>

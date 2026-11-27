@@ -1,15 +1,15 @@
 import type { Metadata, Viewport } from 'next'
-import { Fraunces, Manrope } from 'next/font/google'
+import { Figtree, Newsreader } from 'next/font/google'
 import { siteUrl } from '@/lib/seo/site'
 import './globals.css'
 
-const fraunces = Fraunces({
+const newsreader = Newsreader({
   subsets: ['latin'],
-  variable: '--font-fraunces',
+  variable: '--font-newsreader',
   display: 'swap',
   axes: ['opsz'],
 })
-const manrope = Manrope({ subsets: ['latin'], variable: '--font-manrope', display: 'swap' })
+const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -22,14 +22,14 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#f6f1e8',
+  themeColor: '#f7f8f6',
   width: 'device-width',
   initialScale: 1,
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${fraunces.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${newsreader.variable} ${figtree.variable}`}>
       <body className="min-h-dvh">{children}</body>
     </html>
   )

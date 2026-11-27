@@ -56,7 +56,7 @@ export function Checkbox({ name, label, defaultChecked }: { name: string; label:
 
 export function Fieldset({ title, description, children }: { title: string; description?: string; children: ReactNode }) {
   return (
-    <fieldset className="border border-line bg-paper p-5 sm:p-6">
+    <fieldset className="rounded-2xl border border-line bg-paper p-5 sm:p-6">
       <legend className="px-1 font-display text-xl text-charcoal">{title}</legend>
       {description ? <p className="mb-4 text-sm text-stone">{description}</p> : null}
       <div className="grid gap-5 sm:grid-cols-2">{children}</div>
@@ -88,5 +88,5 @@ export function StatusBadge({ status }: { status: string }) {
     processing: 'bg-sand text-ink border-line',
     skipped: 'bg-stone/10 text-stone border-stone/30',
   }
-  return <span className={`inline-block border px-2 py-0.5 text-[0.7rem] font-semibold uppercase tracking-[0.08em] ${tone[status] ?? 'border-line'}`}>{status.replace(/_/g, ' ')}</span>
+  return <span className={`inline-block rounded-full border px-2.5 py-0.5 text-xs font-semibold ${tone[status] ?? 'border-line'}`}>{status.replace(/_/g, ' ')}</span>
 }

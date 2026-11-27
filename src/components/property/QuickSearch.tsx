@@ -8,9 +8,9 @@ import type { ListingFacets } from '@/lib/queries/catalog'
  */
 export function QuickSearch({ facets }: { facets: ListingFacets }) {
   return (
-    <form action="/properties" method="get" role="search" aria-label="Find a property" className="grid gap-px bg-line shadow-[0_24px_60px_-30px_rgb(0_0_0/0.55)] sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto]">
-      <label className="flex flex-col bg-paper px-5 py-3.5">
-        <span className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-bronze">Property type</span>
+    <form action="/properties" method="get" role="search" aria-label="Find a property" className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-[0_20px_50px_-30px_rgb(27_43_39/0.35)] sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto] lg:rounded-full lg:p-1.5 lg:gap-0 lg:bg-paper">
+      <label className="flex flex-col bg-paper px-6 py-3.5 lg:border-r lg:border-line lg:last-of-type:border-r-0">
+        <span className="text-sm font-semibold text-bronze">Property type</span>
         <select name="type" className="mt-1 cursor-pointer appearance-none bg-transparent py-1 text-base text-charcoal focus:outline-none" defaultValue="">
           <option value="">All types</option>
           {facets.types.map((t) => (
@@ -18,8 +18,8 @@ export function QuickSearch({ facets }: { facets: ListingFacets }) {
           ))}
         </select>
       </label>
-      <label className="flex flex-col bg-paper px-5 py-3.5">
-        <span className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-bronze">Neighbourhood</span>
+      <label className="flex flex-col bg-paper px-6 py-3.5 lg:border-r lg:border-line lg:last-of-type:border-r-0">
+        <span className="text-sm font-semibold text-bronze">Neighbourhood</span>
         <select name="area" className="mt-1 cursor-pointer appearance-none bg-transparent py-1 text-base text-charcoal focus:outline-none" defaultValue="">
           <option value="">All of Addis Ababa</option>
           {facets.areas.map((a) => (
@@ -27,8 +27,8 @@ export function QuickSearch({ facets }: { facets: ListingFacets }) {
           ))}
         </select>
       </label>
-      <label className="flex flex-col bg-paper px-5 py-3.5">
-        <span className="text-[0.66rem] font-semibold uppercase tracking-[0.18em] text-bronze">Bedrooms</span>
+      <label className="flex flex-col bg-paper px-6 py-3.5 lg:border-r lg:border-line lg:last-of-type:border-r-0">
+        <span className="text-sm font-semibold text-bronze">Bedrooms</span>
         <select name="beds" className="mt-1 cursor-pointer appearance-none bg-transparent py-1 text-base text-charcoal focus:outline-none" defaultValue="">
           <option value="">Any</option>
           {facets.bedrooms.map((b) => (
@@ -38,7 +38,7 @@ export function QuickSearch({ facets }: { facets: ListingFacets }) {
           ))}
         </select>
       </label>
-      <button type="submit" className="btn btn-primary min-h-16 rounded-none px-8 sm:col-span-2 lg:col-span-1">
+      <button type="submit" className="btn btn-primary min-h-14 rounded-none px-8 sm:col-span-2 lg:col-span-1 lg:min-h-0 lg:self-stretch lg:rounded-full">
         <Icon name="search" size={18} /> Search
       </button>
     </form>

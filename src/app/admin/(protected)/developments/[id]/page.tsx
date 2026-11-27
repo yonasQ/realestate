@@ -20,7 +20,7 @@ export default async function EditDevelopment({ params, searchParams }: { params
         {d.status === 'published' ? <Link href={`/developments/${d.slug}`} target="_blank" className="text-sm underline">View live ↗</Link> : null}
       </div>
       {created ? <p role="status" className="border border-success/40 bg-success/5 p-3 text-sm text-success">Draft created. Add images, then publish.</p> : null}
-      {d.reviewNotes ? <p className="border-l-4 border-bronze bg-paper p-4 text-sm"><strong>Review notes:</strong> {d.reviewNotes}</p> : null}
+      {d.reviewNotes ? <p className="border-l-4 border-bronze rounded-r-xl bg-paper p-4 text-sm"><strong>Review notes:</strong> {d.reviewNotes}</p> : null}
       <ImageManager entity="development" ownerId={d.id} images={images} coverMediaId={d.coverMediaId} defaultAlt={d.name} />
       <DevelopmentForm development={d} />
     </div>

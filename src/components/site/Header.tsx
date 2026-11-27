@@ -65,7 +65,7 @@ export function Header({ brandName, brandTagline, overlay = false }: { brandName
         <Link href="/" className="group flex flex-col leading-none" aria-label={`${brandName}, home`}>
           <span className="font-display text-[1.45rem] tracking-[-0.01em]">{brandName}</span>
           {brandTagline ? (
-            <span className={`mt-1 hidden text-[0.62rem] font-semibold uppercase tracking-[0.2em] sm:block ${transparent ? 'text-white/75' : 'text-bronze'}`}>
+            <span className={`mt-1 hidden text-sm font-semibold sm:block ${transparent ? 'text-white/75' : 'text-bronze'}`}>
               {brandTagline}
             </span>
           ) : null}

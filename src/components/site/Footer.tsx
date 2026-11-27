@@ -8,16 +8,15 @@ export function Footer({ settings }: { settings: PublicSettings }) {
   const realtorWa = whatsappHref(settings.whatsapp)
   const social = Object.entries(settings.social ?? {}).filter(([, url]) => typeof url === 'string' && url.startsWith('https://'))
   return (
-    <footer className="bg-charcoal text-[#d9d1c3]">
+    <footer className="border-t border-line bg-sand text-ink">
       <div className="container-page grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-5">
-          <p className="font-display text-3xl text-white">{settings.brandName}</p>
-          {settings.brandTagline ? <p className="eyebrow mt-3 !text-bronze-light">{settings.brandTagline}</p> : null}
-          <p className="mt-6 max-w-md text-sm leading-relaxed text-[#bfb6a7]">{settings.relationshipStatement}</p>
+          {settings.brandTagline ? <p className="eyebrow">{settings.brandTagline}</p> : null}
+          <p className="mt-6 max-w-md text-sm leading-relaxed text-stone">{settings.relationshipStatement}</p>
         </div>
 
         <nav aria-label="Footer" className="md:col-span-3">
-          <p className="eyebrow !text-bronze-light">Explore</p>
+          <p className="font-semibold text-charcoal">Explore</p>
           <ul className="mt-5 space-y-3 text-sm">
             <li><Link className="link-underline" href="/properties">All properties</Link></li>
             <li><Link className="link-underline" href="/properties?type=apartment">Apartments</Link></li>
@@ -29,16 +28,16 @@ export function Footer({ settings }: { settings: PublicSettings }) {
         </nav>
 
         <div className="md:col-span-4">
-          <p className="eyebrow !text-bronze-light">Contact</p>
+          <p className="font-semibold text-charcoal">Contact</p>
           <ul className="mt-5 space-y-3 text-sm">
-            {settings.realtorName ? <li className="text-white">{settings.realtorName}</li> : null}
+            {settings.realtorName ? <li className="text-charcoal">{settings.realtorName}</li> : null}
             {realtorTel ? <li><a className="link-underline" href={realtorTel}>{settings.phone}</a></li> : null}
             {realtorWa ? <li><a className="link-underline" href={realtorWa} rel="noopener noreferrer" target="_blank">WhatsApp</a></li> : null}
             {settings.email ? <li><a className="link-underline" href={`mailto:${settings.email}`}>{settings.email}</a></li> : null}
             <li><Link className="link-underline" href="/contact">Send an inquiry</Link></li>
           </ul>
-          <div className="mt-8 border-t border-white/10 pt-6 text-xs leading-relaxed text-[#a9a092]">
-            <p className="font-semibold uppercase tracking-[0.16em] text-[#cfc6b6]">{settings.developerName} sales office</p>
+          <div className="mt-8 border-t border-line pt-6 text-xs leading-relaxed text-stone">
+            <p className="font-semibold text-ink">{settings.developerName} sales office</p>
             {settings.developerAddress ? <p className="mt-2">{settings.developerAddress}</p> : null}
             <p className="mt-1">
               {settings.developerHotline ? <>Hotline <a className="link-underline" href={telHref(settings.developerHotline) ?? undefined}>{settings.developerHotline}</a></> : null}
@@ -46,7 +45,7 @@ export function Footer({ settings }: { settings: PublicSettings }) {
             </p>
           </div>
           {social.length ? (
-            <ul className="mt-6 flex flex-wrap gap-4 text-xs font-semibold uppercase tracking-[0.14em]">
+            <ul className="mt-6 flex flex-wrap gap-4 text-sm font-semibold capitalize">
               {social.map(([name, url]) => (
                 <li key={name}><a className="link-underline" href={url} target="_blank" rel="noopener noreferrer">{name}</a></li>
               ))}
@@ -54,8 +53,18 @@ export function Footer({ settings }: { settings: PublicSettings }) {
           ) : null}
         </div>
       </div>
-      <div className="border-t border-white/10">
-        <div className="container-page flex flex-col gap-3 py-6 text-xs text-[#a9a092] md:flex-row md:items-center md:justify-between">
+
+      {/* Large wordmark closes every page. Decorative (the brand name is already announced in the header), so it is
+          drawn as generated content: not read aloud, not selectable, and not text that contrast rules apply to. */}
+      <div className="container-page overflow-hidden" aria-hidden>
+        <div
+          data-wordmark={settings.brandName}
+          className="-mb-[0.18em] whitespace-nowrap font-display text-[clamp(3.5rem,13vw,11rem)] leading-none tracking-[-0.03em] text-[#e4dfd5] before:content-[attr(data-wordmark)]"
+        />
+      </div>
+
+      <div className="border-t border-line bg-ivory">
+        <div className="container-page flex flex-col gap-3 py-6 text-xs text-stone md:flex-row md:items-center md:justify-between">
           <p>© {year} {settings.brandName}. Property information is provided by {settings.developerName} and may change; confirm all details before purchase.</p>
           <ul className="flex gap-6">
             <li><Link className="link-underline" href="/privacy">Privacy</Link></li>

@@ -16,8 +16,8 @@ export default async function AdminProperties({ searchParams }: { searchParams: 
       </div>
       <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
         <ul className="flex flex-wrap gap-2 text-sm">
-          <li><Link href="/admin/properties" className={`chip min-h-9 ${!status ? '!bg-charcoal !text-white' : ''}`}>All</Link></li>
-          {CONTENT_STATUSES.map((s) => <li key={s}><Link href={`/admin/properties?status=${s}`} className={`chip min-h-9 ${status === s ? '!bg-charcoal !text-white' : ''}`}>{s}</Link></li>)}
+          <li><Link href="/admin/properties" className={`chip min-h-9 ${!status ? '!border-bronze !bg-bronze !text-white' : ''}`}>All</Link></li>
+          {CONTENT_STATUSES.map((s) => <li key={s}><Link href={`/admin/properties?status=${s}`} className={`chip min-h-9 ${status === s ? '!border-bronze !bg-bronze !text-white' : ''}`}>{s}</Link></li>)}
         </ul>
         <form className="flex gap-2" action="/admin/properties">
           {status ? <input type="hidden" name="status" value={status} /> : null}
@@ -26,9 +26,9 @@ export default async function AdminProperties({ searchParams }: { searchParams: 
           <button className="btn btn-outline min-h-10">Search</button>
         </form>
       </div>
-      <div className="overflow-x-auto border border-line bg-paper">
+      <div className="overflow-x-auto rounded-2xl border border-line bg-paper">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-line text-xs uppercase tracking-[0.08em] text-stone"><tr><th className="p-3" /><th className="p-3">Title</th><th className="p-3">Development</th><th className="p-3">Status</th><th className="p-3">Availability</th><th className="p-3">Review</th></tr></thead>
+          <thead className="border-b border-line text-xs text-stone"><tr><th className="p-3" /><th className="p-3">Title</th><th className="p-3">Development</th><th className="p-3">Status</th><th className="p-3">Availability</th><th className="p-3">Review</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.id} className="border-b border-line/60 last:border-0 hover:bg-ivory">

@@ -5,6 +5,7 @@ import { Icon } from '@/components/ui/Icon'
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage'
 import { getPublicDevelopments } from '@/lib/queries/catalog'
 import { getSettings } from '@/lib/queries/settings'
+import { BUYING_STEPS } from '@/lib/content/buying-steps'
 import { pageMetadata } from '@/lib/seo/metadata'
 
 
@@ -19,12 +20,6 @@ export async function generateMetadata(): Promise<Metadata> {
   })
 }
 
-const HOW_I_HELP = [
-  { title: 'Clarify what you need', text: 'We start with your budget, preferred area, size, timeline and whether you are buying to live in, rent out or trade from.' },
-  { title: 'Compare developments honestly', text: 'I put suitable buildings side by side: location, unit sizes, construction status and the developer’s delivery estimate, including what is not yet confirmed.' },
-  { title: 'Get answers from the developer', text: 'Pricing, payment schedules, unit availability and finishing options come from Temer Properties. I request them on your behalf and share them in writing.' },
-  { title: 'Support you through purchase', text: 'From reservation to contract signing with the developer, I help you prepare documents and follow up until the process is complete.' },
-]
 
 const PROCESS = [
   { step: '01', title: 'Send an inquiry', text: 'Use any form on this site, or call or message me directly. You receive a reference number immediately.' },
@@ -91,7 +86,7 @@ export default async function AboutPage() {
           <p className="eyebrow">How I help buyers</p>
           <h2 id="help" className="mt-3 max-w-2xl text-3xl md:text-4xl">Choosing the right property, with the facts in front of you</h2>
           <div className="mt-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
-            {HOW_I_HELP.map((h) => (
+            {BUYING_STEPS.map((h) => (
               <div key={h.title} className="border-t border-charcoal pt-5">
                 <h3 className="text-xl">{h.title}</h3>
                 <p className="mt-3 leading-relaxed text-stone">{h.text}</p>
@@ -115,17 +110,17 @@ export default async function AboutPage() {
         </ol>
       </section>
 
-      <section className="bg-charcoal py-20 text-white" aria-labelledby="contact-cta">
+      <section className="bg-mint py-20" aria-labelledby="contact-cta">
         <div className="container-page grid gap-10 lg:grid-cols-12">
           <div className="lg:col-span-6">
-            <h2 id="contact-cta" className="text-4xl !text-white md:text-5xl">Ready to see a property?</h2>
-            <p className="mt-4 max-w-lg text-white/75">Tell me which development interests you and when you are free. I will arrange the visit and confirm the time with you.</p>
+            <h2 id="contact-cta" className="text-4xl md:text-5xl">Ready to see a property?</h2>
+            <p className="mt-4 max-w-lg text-stone">Tell me which development interests you and when you are free. I will arrange the visit and confirm the time with you.</p>
             <div className="mt-8 flex flex-col gap-3 sm:flex-row">
               <Link href="/contact?type=viewing" className="btn btn-accent">Book a viewing</Link>
-              <Link href="/properties" className="btn btn-ghost-light">Browse properties</Link>
+              <Link href="/properties" className="btn btn-outline">Browse properties</Link>
             </div>
           </div>
-          <div className="rounded-sm bg-ivory p-8 text-charcoal lg:col-span-5 lg:col-start-8">
+          <div className="card p-8 text-charcoal lg:col-span-5 lg:col-start-8">
             <ContactChannels settings={s} />
           </div>
         </div>

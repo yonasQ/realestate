@@ -32,7 +32,7 @@ export async function InquirySection({
           <ContactChannels settings={settings} className="mt-10" />
         </div>
         <div className="lg:col-span-6 lg:col-start-7">
-          <div className="bg-ivory p-6 shadow-[0_0_0_1px_var(--color-line)] sm:p-10">
+          <div className="card p-6 sm:p-10">
             <InquiryForm subjects={subjects} defaultMode={defaultMode} defaultSubject={defaultSubject} idPrefix={id ?? 'inq'} />
           </div>
         </div>

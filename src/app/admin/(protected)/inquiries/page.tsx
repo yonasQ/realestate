@@ -22,9 +22,9 @@ export default async function InquiriesPage({ searchParams }: { searchParams: SP
       <h1 className="text-4xl">Inquiries</h1>
       <div className="flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
         <ul className="flex flex-wrap gap-2 text-sm">
-          <li><Link href={qs({ status: undefined, page: undefined })} className={`chip min-h-9 ${!status ? '!bg-charcoal !text-white' : ''}`}>Active</Link></li>
+          <li><Link href={qs({ status: undefined, page: undefined })} className={`chip min-h-9 ${!status ? '!border-bronze !bg-bronze !text-white' : ''}`}>Active</Link></li>
           {INQUIRY_STATUSES.map((s) => (
-            <li key={s}><Link href={qs({ status: s, page: undefined })} className={`chip min-h-9 ${status === s ? '!bg-charcoal !text-white' : ''}`}>{INQUIRY_STATUS_LABELS[s]}</Link></li>
+            <li key={s}><Link href={qs({ status: s, page: undefined })} className={`chip min-h-9 ${status === s ? '!border-bronze !bg-bronze !text-white' : ''}`}>{INQUIRY_STATUS_LABELS[s]}</Link></li>
           ))}
         </ul>
         <form className="flex gap-2" action="/admin/inquiries">
@@ -35,9 +35,9 @@ export default async function InquiriesPage({ searchParams }: { searchParams: SP
         </form>
       </div>
       <p className="text-sm text-stone">{total} result{total === 1 ? '' : 's'}</p>
-      <div className="overflow-x-auto border border-line bg-paper">
+      <div className="overflow-x-auto rounded-2xl border border-line bg-paper">
         <table className="w-full text-left text-sm">
-          <thead className="border-b border-line text-xs uppercase tracking-[0.08em] text-stone">
+          <thead className="border-b border-line text-xs text-stone">
             <tr><th className="p-3">Received</th><th className="p-3">Ref</th><th className="p-3">Name</th><th className="p-3">Type</th><th className="p-3">About</th><th className="p-3">Viewing</th><th className="p-3">Status</th><th className="p-3">Alert</th></tr>
           </thead>
           <tbody>
@@ -60,7 +60,7 @@ export default async function InquiriesPage({ searchParams }: { searchParams: SP
       {pageCount > 1 ? (
         <nav aria-label="Pagination" className="flex gap-2">
           {Array.from({ length: pageCount }, (_, i) => i + 1).map((p) => (
-            <Link key={p} href={qs({ page: String(p) })} aria-current={p === page ? 'page' : undefined} className={`flex h-9 w-9 items-center justify-center border text-sm ${p === page ? 'bg-charcoal text-white' : 'bg-paper'}`}>{p}</Link>
+            <Link key={p} href={qs({ page: String(p) })} aria-current={p === page ? 'page' : undefined} className={`flex h-9 w-9 items-center justify-center rounded-full border text-sm ${p === page ? 'border-bronze bg-bronze text-white' : 'border-line bg-paper'}`}>{p}</Link>
           ))}
         </nav>
       ) : null}

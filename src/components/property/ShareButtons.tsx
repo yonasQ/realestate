@@ -32,10 +32,10 @@ export function ShareButtons({ url, title }: { url: string; title: string }) {
     }
   }
 
-  const btn = 'inline-flex h-10 items-center gap-2 border border-line bg-paper px-3 text-xs font-semibold uppercase tracking-[0.1em] hover:border-charcoal'
+  const btn = 'inline-flex h-10 items-center gap-2 rounded-full border border-line bg-paper px-4 text-sm font-semibold hover:border-charcoal'
   return (
     <div className="flex flex-wrap items-center gap-2">
-      <span className="mr-1 text-xs font-semibold uppercase tracking-[0.14em] text-stone">Share</span>
+      <span className="mr-1 text-sm font-semibold text-stone">Share</span>
       <button type="button" onClick={copy} className={btn}>
         <Icon name={copied === 'copied' ? 'check' : 'link'} size={16} />
         <span aria-live="polite">{copied === 'copied' ? 'Link copied' : copied === 'failed' ? 'Copy failed' : 'Copy link'}</span>

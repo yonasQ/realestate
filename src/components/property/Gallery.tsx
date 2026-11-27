@@ -47,7 +47,7 @@ export function Gallery({ images, title, layout = 'mosaic' }: { images: PublicIm
       key={img.id}
       type="button"
       onClick={() => open(i)}
-      className={`group img-zoom relative overflow-hidden bg-sand ${className}`}
+      className={`group img-zoom relative overflow-hidden rounded-xl bg-sand ${className}`}
       aria-label={`View image ${i + 1} of ${count}: ${img.alt || title}`}
     >
       <ResponsiveImage image={img} fill sizes={sizes} priority={priority} alt="" />

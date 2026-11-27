@@ -56,8 +56,10 @@ test.describe('customer journeys', () => {
     await page.keyboard.press('Escape')
     await expect(dialog).toBeHidden()
     // Structured data is present and parseable.
-    const ld = await page.locator('script[type="application/ld+json"]').first().textContent()
-    expect(JSON.parse(ld!)[0]['@type']).toBe('RealEstateListing')
+    // The layout also emits a site-wide graph, so look across every block for the listing.
+    const blocks = await page.locator('script[type="application/ld+json"]').allTextContents()
+    const types = blocks.flatMap((b) => [JSON.parse(b)].flat()).flatMap((n) => n['@graph'] ?? [n]).map((n) => n['@type'])
+    expect(types).toContain('RealEstateListing')
   })
 
   test('4. submit an inquiry for a specific property', async ({ page }) => {

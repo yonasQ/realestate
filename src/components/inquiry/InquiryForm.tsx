@@ -195,7 +195,7 @@ export function InquiryForm({ defaultMode = 'inquiry', fixedSubject, subjects, d
 
   return (
     <form ref={formRef} onSubmit={onSubmit} noValidate className="space-y-5" aria-label={isViewing ? 'Viewing request' : 'Inquiry'}>
-      <div role="radiogroup" aria-label="Request type" className="grid grid-cols-2 border border-line bg-paper p-1 text-sm font-semibold">
+      <div role="radiogroup" aria-label="Request type" className="grid grid-cols-2 rounded-full border border-line bg-paper p-1 text-sm font-semibold">
         {(['inquiry', 'viewing'] as const).map((m) => (
           <button
             key={m}
@@ -203,7 +203,7 @@ export function InquiryForm({ defaultMode = 'inquiry', fixedSubject, subjects, d
             role="radio"
             aria-checked={mode === m}
             onClick={() => setMode(m)}
-            className={`min-h-11 transition-colors ${mode === m ? 'bg-charcoal text-white' : 'text-stone hover:text-charcoal'}`}
+            className={`min-h-11 rounded-full transition-colors ${mode === m ? 'bg-bronze text-white' : 'text-stone hover:text-charcoal'}`}
           >
             {m === 'inquiry' ? 'Ask a question' : 'Request a viewing'}
           </button>
@@ -262,7 +262,7 @@ export function InquiryForm({ defaultMode = 'inquiry', fixedSubject, subjects, d
         <legend className="field-label">Preferred way to reach you</legend>
         <div className="flex flex-wrap gap-2">
           {CONTACT_METHODS.map((m) => (
-            <label key={m} className={`cursor-pointer border px-3.5 py-2 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-bronze ${contact === m ? 'border-charcoal bg-charcoal text-white' : 'border-line bg-paper hover:border-charcoal'}`}>
+            <label key={m} className={`cursor-pointer rounded-full border px-4 py-2 text-sm transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-bronze ${contact === m ? 'border-bronze bg-bronze text-white' : 'border-line bg-paper hover:border-bronze'}`}>
               <input type="radio" name="preferredContact" value={m} checked={contact === m} onChange={() => setContact(m)} className="sr-only" />
               {CONTACT_METHOD_LABELS[m]}
             </label>

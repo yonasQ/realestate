@@ -20,7 +20,7 @@ export function LocationMap({ lat, lng, label, approximate }: { lat: number; lng
           <iframe title={`Map of ${label}`} src={src} className="absolute inset-0 h-full w-full" loading="lazy" referrerPolicy="no-referrer" />
         ) : (
           <button type="button" onClick={() => setLoaded(true)} className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(circle_at_center,var(--color-paper),var(--color-sand))] text-charcoal">
-            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-charcoal text-white"><Icon name="pin" /></span>
+            <span className="flex h-14 w-14 items-center justify-center rounded-full bg-bronze text-white"><Icon name="pin" /></span>
             <span className="text-sm font-semibold">Show map</span>
             <span className="text-xs text-stone">Loads OpenStreetMap</span>
           </button>

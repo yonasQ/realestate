@@ -76,7 +76,7 @@ export function ImageManager({ entity, ownerId, images, coverMediaId, defaultAlt
   }
 
   return (
-    <section className="space-y-4 border border-line bg-paper p-5 sm:p-6" aria-labelledby="img-heading">
+    <section className="space-y-4 rounded-2xl border border-line bg-paper p-5 sm:p-6" aria-labelledby="img-heading">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <h2 id="img-heading" className="font-display text-xl">Images ({items.length})</h2>
         <label className="btn btn-outline min-h-10 cursor-pointer">

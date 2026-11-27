@@ -11,8 +11,8 @@ export default async function manifest(): Promise<MetadataRoute.Manifest> {
     description: s.brandTagline ?? undefined,
     start_url: '/',
     display: 'browser',
-    background_color: '#f6f1e8',
-    theme_color: '#f6f1e8',
+    background_color: '#f7f8f6',
+    theme_color: '#f7f8f6',
     icons: [{ src: '/icon.svg', sizes: 'any', type: 'image/svg+xml' }],
   }
 }

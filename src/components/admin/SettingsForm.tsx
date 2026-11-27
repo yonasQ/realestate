@@ -52,7 +52,7 @@ export function SettingsForm({ s }: { s: SiteSettings }) {
         <TextField name="developerEmail" label="Email" defaultValue={v('developerEmail', s.developerEmail)} error={e.developerEmail} />
         <TextField name="developerAddress" label="Address" defaultValue={v('developerAddress', s.developerAddress)} error={e.developerAddress} />
       </Fieldset>
-      <div className="sticky bottom-0 flex items-center gap-4 border-t border-line bg-[#f3eee5]/95 py-4 backdrop-blur-sm">
+      <div className="sticky bottom-0 flex items-center gap-4 border-t border-line bg-ivory/95 py-4 backdrop-blur-sm">
         <button type="submit" className="btn btn-primary" disabled={pending}>{pending ? 'Saving…' : 'Save settings'}</button>
         {state.error ? <span className="text-sm text-danger">{state.error}</span> : null}
       </div>
@@ -70,7 +70,7 @@ export function SettingsImage({ field, label, thumbKey }: { field: 'realtorPhoto
       router.refresh()
     })
   return (
-    <div className="flex flex-wrap items-center gap-4 border border-line bg-paper p-4">
+    <div className="flex flex-wrap items-center gap-4 rounded-2xl border border-line bg-paper p-4">
       {/* eslint-disable-next-line @next/next/no-img-element */}
       {thumbKey ? <img src={`/${thumbKey}`} alt="" width={96} height={72} className="h-18 w-24 object-cover" /> : <div className="flex h-18 w-24 items-center justify-center bg-sand text-xs text-stone">None</div>}
       <div className="flex-1">

@@ -1,20 +1,25 @@
 @import 'tailwindcss';
 
 @theme {
-  --color-ivory: #f6f1e8;
-  --color-paper: #fcfaf6;
-  --color-sand: #ece4d6;
-  --color-line: #ddd3c2;
-  --color-charcoal: #1d1c1a;
-  --color-ink: #2d2b27;
-  --color-stone: #67615a;
-  --color-bronze: #7d5d3a; /* ≥4.5:1 on ivory, paper and sand (WCAG AA small text) */
-  --color-bronze-light: #c29d6a;
+  /* Token names are historical; values are the "morning light" palette. */
+  --color-ivory: #fbfaf7; /* page background: light warm white */
+  --color-paper: #ffffff; /* raised surfaces */
+  --color-sand: #f2efe9; /* warm stone tint for alternating sections */
+  --color-mint: #e9f2ed; /* soft eucalyptus tint for calls to action */
+  --color-honey-soft: #fbf3e2; /* sunlit tint for neighbourhood and status accents */
+  --color-honey-deep: #8a5a12; /* text on honey-soft */
+  --color-line: #e4e0d8;
+  --color-charcoal: #1f302c; /* headings */
+  --color-ink: #2b3533; /* body text */
+  --color-stone: #5d6763; /* secondary text */
+  --color-bronze: #2a7259; /* eucalyptus accent and buttons */
+  --color-bronze-light: #e3b65b; /* honey, only over dark photo overlays */
+  /* Every text colour above is ≥5:1 on ivory, paper, sand, mint and honey-soft (WCAG AA). */
   --color-success: #2f6b4f;
   --color-danger: #a33a2c;
 
-  --font-sans: var(--font-manrope), ui-sans-serif, system-ui, 'Noto Sans Ethiopic', sans-serif;
-  --font-display: var(--font-fraunces), ui-serif, Georgia, serif;
+  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, 'Noto Sans Ethiopic', sans-serif;
+  --font-display: var(--font-newsreader), ui-serif, Georgia, serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --container-page: 84rem;
@@ -35,8 +40,8 @@
   h1, h2, h3, h4 {
     font-family: var(--font-display);
     color: var(--color-charcoal);
-    font-weight: 400;
-    letter-spacing: -0.015em;
+    font-weight: 500;
+    letter-spacing: -0.02em;
     text-wrap: balance;
   }
   p { text-wrap: pretty; }
@@ -44,7 +49,7 @@
   :focus-visible {
     outline: 2px solid var(--color-bronze);
     outline-offset: 3px;
-    border-radius: 2px;
+    border-radius: 4px;
   }
   [hidden] { display: none !important; }
 }
@@ -60,10 +65,8 @@
 
   .eyebrow {
     font-family: var(--font-sans);
-    font-size: 0.72rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    letter-spacing: 0.22em;
-    text-transform: uppercase;
     color: var(--color-bronze);
   }
 
@@ -74,23 +77,22 @@
     gap: 0.6rem;
     min-height: 3rem;
     padding: 0 1.5rem;
-    font-size: 0.875rem;
+    font-size: 0.95rem;
     font-weight: 600;
-    letter-spacing: 0.04em;
     border: 1px solid transparent;
-    border-radius: 2px;
+    border-radius: 999px;
     transition: background-color 200ms var(--ease-out-soft), color 200ms var(--ease-out-soft),
       border-color 200ms var(--ease-out-soft), transform 200ms var(--ease-out-soft);
     cursor: pointer;
     white-space: nowrap;
   }
   .btn:disabled { opacity: 0.55; cursor: not-allowed; }
-  .btn-primary { background: var(--color-charcoal); color: var(--color-paper); }
-  .btn-primary:hover:not(:disabled) { background: var(--color-bronze); }
+  .btn-primary { background: var(--color-bronze); color: #fff; }
+  .btn-primary:hover:not(:disabled) { background: var(--color-charcoal); }
   .btn-accent { background: var(--color-bronze); color: #fff; }
   .btn-accent:hover:not(:disabled) { background: var(--color-charcoal); }
-  .btn-outline { border-color: var(--color-charcoal); color: var(--color-charcoal); background: transparent; }
-  .btn-outline:hover:not(:disabled) { background: var(--color-charcoal); color: var(--color-paper); }
+  .btn-outline { border-color: var(--color-line); color: var(--color-charcoal); background: var(--color-paper); }
+  .btn-outline:hover:not(:disabled) { border-color: var(--color-bronze); color: var(--color-bronze); }
   .btn-ghost-light { border-color: rgb(255 255 255 / 0.55); color: #fff; }
   .btn-ghost-light:hover { background: #fff; color: var(--color-charcoal); }
 
@@ -110,27 +112,34 @@
     padding: 0.7rem 0.9rem;
     background: var(--color-paper);
     border: 1px solid var(--color-line);
-    border-radius: 2px;
+    border-radius: 10px;
     font-size: 1rem; /* >=16px prevents iOS zoom */
     color: var(--color-charcoal);
     transition: border-color 150ms, box-shadow 150ms;
   }
-  .field:hover { border-color: #c9bca6; }
-  .field:focus { outline: none; border-color: var(--color-bronze); box-shadow: 0 0 0 3px rgb(125 93 58 / 0.18); }
+  .field:hover { border-color: #c9c3b8; }
+  .field:focus { outline: none; border-color: var(--color-bronze); box-shadow: 0 0 0 3px rgb(42 114 89 / 0.18); }
   .field[aria-invalid='true'] { border-color: var(--color-danger); }
   .field-error { margin-top: 0.35rem; font-size: 0.8rem; color: var(--color-danger); }
 
   .chip {
     display: inline-flex; align-items: center; gap: 0.35rem;
-    padding: 0.3rem 0.65rem;
-    font-size: 0.72rem; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
-    border: 1px solid var(--color-line); background: var(--color-paper); color: var(--color-ink);
+    padding: 0.3rem 0.75rem;
+    font-size: 0.8rem; font-weight: 600;
+    border: 1px solid var(--color-line); border-radius: 999px; background: var(--color-paper); color: var(--color-ink);
   }
 
   .img-zoom img { transition: transform 900ms var(--ease-out-soft); }
   .group:hover .img-zoom img, .group:focus-within .img-zoom img { transform: scale(1.04); }
 
   .prose-estate p + p { margin-top: 1.1em; }
+
+  /* Soft card: one radius for cards/panels, a smaller one for images inside layouts. */
+  .card { background: var(--color-paper); border: 1px solid var(--color-line); border-radius: 16px; overflow: hidden; }
+  .rounded-media { border-radius: 12px; overflow: hidden; }
+
+  /* Doorway arch used for the home hero photo: a quiet "welcome home" gesture. */
+  .arch { border-radius: 999px 999px 18px 18px; overflow: hidden; }
 }
 
 @media (prefers-reduced-motion: no-preference) {

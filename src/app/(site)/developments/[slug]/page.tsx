@@ -74,7 +74,7 @@ export default async function DevelopmentPage({ params }: { params: Params }) {
         {hero ? <ResponsiveImage image={hero} fill priority sizes="100vw" alt="" className="-z-10" /> : null}
         <div className="absolute inset-0 -z-10 bg-[linear-gradient(180deg,rgb(20_19_17/0.5)_0%,rgb(20_19_17/0.1)_40%,rgb(20_19_17/0.85)_100%)]" />
         <div className="container-page pb-12 pt-32 md:pb-16">
-          <nav aria-label="Breadcrumb" className="text-xs font-semibold uppercase tracking-[0.14em] text-white/75">
+          <nav aria-label="Breadcrumb" className="text-sm font-semibold text-white/75">
             <Link href="/" className="link-underline">Home</Link> <span aria-hidden>/</span>{' '}
             <Link href="/developments" className="link-underline">Developments</Link>
           </nav>
@@ -92,7 +92,7 @@ export default async function DevelopmentPage({ params }: { params: Params }) {
         <dl className="container-page grid grid-cols-2 gap-y-6 py-8 md:grid-cols-3 lg:grid-cols-6">
           {facts.map((f) => (
             <div key={f.label} className="pr-4">
-              <dt className="text-xs font-semibold uppercase tracking-[0.14em] text-stone">{f.label}</dt>
+              <dt className="text-sm font-semibold text-stone">{f.label}</dt>
               <dd className="mt-1.5 font-semibold text-charcoal">{f.value}</dd>
             </div>
           ))}
@@ -195,7 +195,7 @@ export default async function DevelopmentPage({ params }: { params: Params }) {
         </div>
 
         <aside className="lg:col-span-5 lg:col-start-8" aria-label={`Inquire about ${d.name}`}>
-          <div id="inquire" className="scroll-mt-24 bg-paper p-6 shadow-[0_0_0_1px_var(--color-line)] sm:p-8 lg:sticky lg:top-24">
+          <div id="inquire" className="scroll-mt-24 bg-paper p-6 rounded-2xl border border-line sm:p-8 lg:sticky lg:top-24">
             <p className="eyebrow">{d.name}</p>
             <h2 className="mt-2 text-2xl">Request information or a site visit</h2>
             <div className="mt-6">

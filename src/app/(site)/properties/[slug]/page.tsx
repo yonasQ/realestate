@@ -106,20 +106,20 @@ export default async function PropertyPage({ params }: { params: Params }) {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
 
       <div className="container-page pt-28 md:pt-32">
-        <nav aria-label="Breadcrumb" className="text-xs font-semibold uppercase tracking-[0.14em] text-stone">
+        <nav aria-label="Breadcrumb" className="text-sm font-semibold text-stone">
           <Link href="/" className="link-underline">Home</Link> <span aria-hidden>/</span>{' '}
           <Link href="/properties" className="link-underline">Properties</Link> <span aria-hidden>/</span>{' '}
           <Link href={`/developments/${d.slug}`} className="link-underline">{d.name}</Link>
         </nav>
         <header className="mt-5 flex flex-col justify-between gap-6 lg:flex-row lg:items-end">
           <div className="max-w-3xl">
-            <p className="flex items-center gap-1.5 text-xs font-semibold uppercase tracking-[0.16em] text-bronze">
+            <p className="flex items-center gap-1.5 text-sm font-semibold text-bronze">
               <Icon name="pin" size={14} /> {d.area}, {d.city}
             </p>
             <h1 className="mt-3 text-4xl leading-[1.08] md:text-[3.4rem]">{p.title}</h1>
           </div>
           <div className="lg:text-right">
-            <p className="text-xs font-semibold uppercase tracking-[0.14em] text-stone">Price</p>
+            <p className="text-sm font-semibold text-stone">Price</p>
             <p className="mt-1 font-display text-3xl text-charcoal">{price}</p>
             {p.priceMode === 'on_request' ? <p className="mt-1 text-sm text-stone">Current pricing and payment plans are confirmed by {settings.developerName}.</p> : null}
           </div>
@@ -148,7 +148,7 @@ export default async function PropertyPage({ params }: { params: Params }) {
             {p.highlights.length ? (
               <ul className="mt-8 grid gap-3 sm:grid-cols-2">
                 {p.highlights.map((h) => (
-                  <li key={h} className="flex items-start gap-3 bg-paper p-4 shadow-[0_0_0_1px_var(--color-line)]">
+                  <li key={h} className="flex items-start gap-3 bg-paper p-4 rounded-2xl border border-line">
                     <Icon name="check" size={18} className="mt-0.5 shrink-0 text-bronze" /> <span>{h}</span>
                   </li>
                 ))}
@@ -198,15 +198,15 @@ export default async function PropertyPage({ params }: { params: Params }) {
             )}
           </section>
 
-          <section className="mt-14 bg-charcoal p-8 text-white md:p-10" aria-labelledby="dev-info">
-            <p className="eyebrow !text-bronze-light">The development</p>
-            <h2 id="dev-info" className="mt-3 text-3xl !text-white">{d.name}</h2>
-            <p className="mt-4 max-w-xl leading-relaxed text-white/75">{d.summary}</p>
+          <section className="mt-14 rounded-2xl bg-mint p-8 md:p-10" aria-labelledby="dev-info">
+            <p className="eyebrow">The development</p>
+            <h2 id="dev-info" className="mt-3 text-3xl">{d.name}</h2>
+            <p className="mt-4 max-w-xl leading-relaxed text-stone">{d.summary}</p>
             <dl className="mt-6 flex flex-wrap gap-x-10 gap-y-3 text-sm">
-              {formatRange(d.unitSizeMin, d.unitSizeMax) ? <div><dt className="text-white/55">Unit sizes</dt><dd className="mt-1 font-semibold">{formatRange(d.unitSizeMin, d.unitSizeMax)}</dd></div> : null}
-              {d.deliveryEstimate ? <div><dt className="text-white/55">Delivery</dt><dd className="mt-1 font-semibold">{d.deliveryEstimate}</dd></div> : null}
+              {formatRange(d.unitSizeMin, d.unitSizeMax) ? <div><dt className="text-stone">Unit sizes</dt><dd className="mt-1 font-semibold">{formatRange(d.unitSizeMin, d.unitSizeMax)}</dd></div> : null}
+              {d.deliveryEstimate ? <div><dt className="text-stone">Delivery</dt><dd className="mt-1 font-semibold">{d.deliveryEstimate}</dd></div> : null}
             </dl>
-            <Link href={`/developments/${d.slug}`} className="btn btn-ghost-light mt-8">Explore {d.name} <Icon name="arrowRight" size={16} /></Link>
+            <Link href={`/developments/${d.slug}`} className="btn btn-outline mt-8">Explore {d.name} <Icon name="arrowRight" size={16} /></Link>
           </section>
 
           <div className="mt-10 space-y-4">
@@ -218,7 +218,7 @@ export default async function PropertyPage({ params }: { params: Params }) {
         </div>
 
         <aside className="lg:col-span-5 lg:col-start-8" aria-label="Inquire about this property">
-          <div id="inquire" className="scroll-mt-24 bg-paper p-6 shadow-[0_0_0_1px_var(--color-line)] sm:p-8 lg:sticky lg:top-24">
+          <div id="inquire" className="scroll-mt-24 bg-paper p-6 rounded-2xl border border-line sm:p-8 lg:sticky lg:top-24">
             <p className="eyebrow">{enquirable ? 'Interested?' : 'Currently unavailable'}</p>
             <h2 className="mt-2 text-2xl">{enquirable ? 'Ask a question or book a viewing' : 'This listing is not taking inquiries'}</h2>
             {enquirable ? (

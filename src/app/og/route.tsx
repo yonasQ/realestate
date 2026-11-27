@@ -16,12 +16,12 @@ export async function GET() {
           flexDirection: 'column',
           justifyContent: 'flex-end',
           padding: 80,
-          background: '#1c1b19',
-          color: '#f6f1e8',
+          background: '#1b2b27',
+          color: '#f7f8f6',
         }}
       >
-        <div style={{ fontSize: 28, letterSpacing: 6, textTransform: 'uppercase', color: '#c29a63' }}>
-          {`${s.developerName} · Addis Ababa`}
+        <div style={{ fontSize: 32, color: '#e3b65b' }}>
+          {`${s.developerName} developments in Addis Ababa`}
         </div>
         <div style={{ fontSize: 88, lineHeight: 1.05, marginTop: 24 }}>{s.brandName}</div>
         {s.brandTagline ? <div style={{ fontSize: 34, marginTop: 20, opacity: 0.8 }}>{s.brandTagline}</div> : null}
