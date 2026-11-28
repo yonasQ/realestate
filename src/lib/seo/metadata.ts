@@ -20,6 +20,8 @@ type PageMeta = {
   image?: PublicImage | null
   type?: 'website' | 'article'
   noindex?: boolean
+  /** Search phrases the page genuinely covers (Bing reads them; Google ignores the tag but they keep titles honest). */
+  keywords?: string[]
 }
 
 /**
@@ -33,6 +35,7 @@ export function pageMetadata(m: PageMeta): Metadata {
   return {
     title: m.title,
     description: m.description,
+    keywords: m.keywords?.length ? m.keywords : undefined,
     alternates: { canonical: m.path },
     robots: m.noindex ? { index: false, follow: true } : undefined,
     openGraph: {

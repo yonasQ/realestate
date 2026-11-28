@@ -12,16 +12,27 @@ import { getSettings } from '@/lib/queries/settings'
 import { BUYING_STEPS } from '@/lib/content/buying-steps'
 import { areaSlug } from '@/lib/content/areas'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { DEVELOPER_ALIASES, keywords, withDeveloper } from '@/lib/content/search-terms'
+import { jsonLd } from '@/lib/seo/site'
 
 
 export async function generateMetadata(): Promise<Metadata> {
   const [s, facets] = await Promise.all([getSettings(), getListingFacets()])
   const developer = s.developerName.replace(/ Properties$/, '')
-  const title = `${s.brandName} | ${developer} real estate & apartments for sale in Addis Ababa`
+  const title = `${developer} Real Estate apartments & shops for sale in Addis Ababa | ${s.brandName}`
   const areas = facets.areas.map((a) => a.value)
   const areaList = areas.length > 1 ? `${areas.slice(0, -1).join(', ')} and ${areas.at(-1)}` : areas.join('')
-  const description = `Buy apartments and commercial shops in ${s.developerName} real estate developments in ${areaList}, Addis Ababa. Compare listings, sizes and delivery dates, then request prices or book a site viewing.`
-  return pageMetadata({ title, description, path: '/', siteName: s.brandName, image: s.heroImage })
+  const description = `Apartments and commercial shops for sale in ${s.developerName} (${developer} Real Estate) developments in ${areaList}, Addis Ababa. Compare sizes, finishing and delivery dates, ask about payment plans, or book a site viewing.`
+  const kw = keywords(
+    [...DEVELOPER_ALIASES],
+    withDeveloper(s.developerName, 'apartments'),
+    withDeveloper(s.developerName, 'apartment for sale'),
+    withDeveloper(s.developerName, 'shops for sale'),
+    withDeveloper(s.developerName, 'payment plan'),
+    areas.map((a) => `${developer} ${a}`),
+    ['apartments for sale in Addis Ababa', 'real estate Addis Ababa', 'commercial shop for sale Addis Ababa'],
+  )
+  return pageMetadata({ title, description, path: '/', siteName: s.brandName, image: s.heroImage, keywords: kw })
 }
 
 export default async function HomePage() {
@@ -270,6 +281,13 @@ export default async function HomePage() {
         </div>
       </section>
 
+      <FaqSection
+        brand={settings.brandName}
+        developer={settings.developerName}
+        relationship={settings.relationshipStatement}
+        areas={facets.areas.map((x) => x.value)}
+      />
+
       <InquirySection
         id="inquire"
         eyebrow="Start a conversation"
@@ -304,6 +322,76 @@ function ValueSection({ developments }: { developments: number }) {
           <Icon name="info" size={16} className="mt-px shrink-0" />
           Amenities and timelines are as published by the developer and can differ between buildings; each listing shows the details that apply to it.
         </p>
+      </div>
+    </section>
+  )
+}
+
+/**
+ * Answers to what buyers search for about the developer. Every answer stays within what the
+ * developer publishes; prices and plan terms are always deferred to written confirmation.
+ */
+function FaqSection({ brand, developer, relationship, areas }: { brand: string; developer: string; relationship: string; areas: string[] }) {
+  const short = developer.replace(/\s+Properties$/, '')
+  const areaList = areas.length > 1 ? `${areas.slice(0, -1).join(', ')} and ${areas.at(-1)}` : areas.join('')
+  const faqs = [
+    {
+      q: `Is ${brand} the same company as ${developer} (${short} Real Estate)?`,
+      a: `No. ${relationship}`,
+    },
+    {
+      q: `Where are ${developer} apartments in Addis Ababa?`,
+      a: `${developer} currently has developments listed here in ${areaList}. Each neighbourhood page shows its buildings, unit sizes and delivery estimates.`,
+    },
+    {
+      q: `Does ${short} Real Estate offer payment plans?`,
+      a: `Yes. ${developer} sells on instalment plans: a down payment, then payments linked to construction progress. The down payment and schedule differ by building and unit, so I confirm the exact terms with ${developer} in writing before you commit.`,
+    },
+    {
+      q: `How much does a ${short} apartment cost?`,
+      a: `Prices depend on the building, floor, size and finishing, and they change over time. ${developer} does not publish a public price list, so send me the unit you are interested in and I will get you the current price and payment terms.`,
+    },
+    {
+      q: 'Are the apartments sold finished or semi-finished?',
+      a: `Many ${developer} buildings are offered both fully finished and semi-finished. Each development page lists the options published for that building.`,
+    },
+    {
+      q: `Does ${developer} sell commercial shops?`,
+      a: 'Yes. Commercial shops are available in several mixed-use and commercial buildings. Use the Commercial shops filter on the properties page to see them.',
+    },
+    {
+      q: 'Can I visit the site before I buy?',
+      a: 'Yes. Book a viewing and I will arrange a visit to the site or the developer’s sales office, Monday to Saturday.',
+    },
+  ]
+  const structured = {
+    '@context': 'https://schema.org',
+    '@type': 'FAQPage',
+    mainEntity: faqs.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+  }
+  return (
+    <section className="container-page py-20 md:py-28" aria-labelledby="faq-heading">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd(structured) }} />
+      <div className="grid gap-10 lg:grid-cols-12">
+        <div className="lg:col-span-4">
+          <h2 id="faq-heading" className="text-4xl md:text-[3.4rem]">Questions buyers ask about {short}</h2>
+          <p className="mt-5 max-w-sm leading-relaxed text-stone">
+            Something else on your mind? <Link href="/contact" className="font-medium text-charcoal underline decoration-line underline-offset-4 hover:decoration-bronze">Ask me directly</Link>.
+          </p>
+        </div>
+        <div className="divide-y divide-line border-y border-line lg:col-span-7 lg:col-start-6">
+          {faqs.map((f) => (
+            <details key={f.q} className="group py-1">
+              <summary className="flex min-h-14 cursor-pointer list-none items-center justify-between gap-6 py-4 text-lg font-medium text-charcoal [&::-webkit-details-marker]:hidden">
+                {f.q}
+                <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-line text-bronze transition-transform group-open:rotate-45">
+                  <svg viewBox="0 0 16 16" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="1.8"><path d="M8 3v10M3 8h10" /></svg>
+                </span>
+              </summary>
+              <p className="max-w-2xl pb-6 pr-12 leading-relaxed text-stone">{f.a}</p>
+            </details>
+          ))}
+        </div>
       </div>
     </section>
   )

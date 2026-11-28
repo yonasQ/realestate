@@ -6,6 +6,7 @@ import { PropertyCard } from '@/components/property/PropertyCard'
 import { Icon } from '@/components/ui/Icon'
 import { ResponsiveImage } from '@/components/ui/ResponsiveImage'
 import { offerPhrase } from '@/lib/content/areas'
+import { developerShort, keywords, withDeveloper } from '@/lib/content/search-terms'
 import { BUILDING_TYPE_LABELS, PROPERTY_TYPE_PLURAL } from '@/lib/domain'
 import { formatRange } from '@/lib/format'
 import { serializeListingFilters } from '@/lib/listing-filters'
@@ -34,11 +35,19 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   if (!area) return {}
   const names = area.developments.map((d) => d.name).join(', ')
   return pageMetadata({
-    title: `${offer(area)} for sale in ${area.name}, Addis Ababa | ${s.brandName}`,
+    // Lead with "<Developer> <Area>", the way buyers search (e.g. "Temer Sarbet").
+    title: `${developerShort(s.developerName)} ${area.name}: ${offer(area).toLowerCase()} for sale, Addis Ababa | ${s.brandName}`,
     description: `${area.listingCount} listing${area.listingCount === 1 ? '' : 's'} in ${s.developerName} real estate developments in ${area.name}, Addis Ababa (${names}). Compare units, sizes and delivery estimates, then request prices or book a viewing.`,
     path: `/areas/${area.slug}`,
     siteName: s.brandName,
     image: area.developments.find((d) => d.cover)?.cover,
+    keywords: keywords(
+      withDeveloper(s.developerName, area.name),
+      area.propertyTypes.flatMap((t) => withDeveloper(s.developerName, `${area.name} ${PROPERTY_TYPE_PLURAL[t].toLowerCase()}`)),
+      area.propertyTypes.map((t) => `${PROPERTY_TYPE_PLURAL[t].toLowerCase()} for sale in ${area.name}`),
+      [`${area.name} Addis Ababa real estate`],
+      area.developments.map((d) => d.name),
+    ),
   })
 }
 

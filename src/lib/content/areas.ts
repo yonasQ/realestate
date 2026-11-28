@@ -21,6 +21,9 @@ export const AREA_NOTES: Record<string, string> = {
   sarbet: 'Sarbet is a central-southwestern district of Addis Ababa, close to the Sarbet roundabout and the African Union headquarters.',
   piassa: 'Piassa is one of the oldest commercial quarters of Addis Ababa, at the historic centre of the city.',
   ayat: 'Ayat is a large and growing residential district in the east of Addis Ababa.',
+  aware: 'Aware is an established central neighbourhood of Addis Ababa, around Aware Square.',
+  garment: 'Garment is the area around the former Haile Garment factory, in the south of Addis Ababa.',
+  gelan: 'Gelan lies on the southern edge of Addis Ababa, beyond Akaki Kality, and is a growing commercial and industrial area.',
 }
 
 /** "Apartments", "Apartments and commercial shops", "Apartments, offices and commercial shops"… */

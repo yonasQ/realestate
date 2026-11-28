@@ -2,6 +2,7 @@ import type { PublicSettings } from '@/lib/queries/settings'
 import type { Availability } from '@/lib/domain'
 import { absoluteUrl } from '@/lib/seo/site'
 import { areaSlug } from '@/lib/content/areas'
+import { DEVELOPER_ALIASES } from '@/lib/content/search-terms'
 
 export const ORG_ID = () => `${absoluteUrl('/')}#organization`
 export const WEBSITE_ID = () => `${absoluteUrl('/')}#website`
@@ -49,7 +50,14 @@ export function siteGraph(s: PublicSettings, areas: string[] = [], logoUrl?: str
       { '@type': 'City', name: 'Addis Ababa' },
       ...areas.map((name) => ({ '@type': 'Place', name: `${name}, Addis Ababa`, url: absoluteUrl(`/areas/${areaSlug(name)}`) })),
     ],
-    knowsAbout: [`${s.developerName} developments`, 'Apartments for sale in Addis Ababa', 'Commercial shops for sale in Addis Ababa', 'Real estate in Addis Ababa'],
+    knowsAbout: [
+      `${s.developerName} developments`,
+      ...DEVELOPER_ALIASES.filter((a) => a !== s.developerName),
+      'Apartments for sale in Addis Ababa',
+      'Commercial shops for sale in Addis Ababa',
+      'Real estate in Addis Ababa',
+    ],
+    keywords: [...DEVELOPER_ALIASES, ...areas.map((a) => `${a} apartments`), 'Addis Ababa real estate'].join(', '),
     openingHours: s.officeHours ?? undefined,
     sameAs: sameAs.length ? sameAs : undefined,
   })

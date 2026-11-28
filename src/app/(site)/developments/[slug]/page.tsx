@@ -14,6 +14,7 @@ import { getPublicDevelopment } from '@/lib/queries/catalog'
 import { getSettings } from '@/lib/queries/settings'
 import { breadcrumbs, itemList, ORG_ID } from '@/lib/seo/jsonld'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { keywords, withDeveloper } from '@/lib/content/search-terms'
 import { areaSlug } from '@/lib/content/areas'
 import { absoluteUrl, jsonLd } from '@/lib/seo/site'
 
@@ -28,7 +29,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const s = await getSettings()
   const title = d.seoTitle || `${d.name}, ${d.area}: ${BUILDING_TYPE_LABELS[d.buildingType].toLowerCase()} development by ${s.developerName} | ${s.brandName}`
   const description = d.seoDescription || d.summary
-  return pageMetadata({ title, description, path: `/developments/${d.slug}`, siteName: s.brandName, image: data.photos[0] })
+  const kw = keywords([d.name, `${d.name} ${d.area}`], withDeveloper(s.developerName, d.name), withDeveloper(s.developerName, d.area), [`apartments for sale in ${d.area}`, `${d.area} Addis Ababa real estate`])
+  return pageMetadata({ title, description, path: `/developments/${d.slug}`, siteName: s.brandName, image: data.photos[0], keywords: kw })
 }
 
 export default async function DevelopmentPage({ params }: { params: Params }) {

@@ -22,6 +22,7 @@ import { getPublicProperty } from '@/lib/queries/catalog'
 import { getSettings } from '@/lib/queries/settings'
 import { offerAvailability } from '@/lib/seo/jsonld'
 import { pageMetadata } from '@/lib/seo/metadata'
+import { keywords, withDeveloper } from '@/lib/content/search-terms'
 import { absoluteUrl, jsonLd } from '@/lib/seo/site'
 import { areaSlug } from '@/lib/content/areas'
 
@@ -36,7 +37,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const s = await getSettings()
   const title = p.seoTitle || `${p.title} for sale in ${d.area}, Addis Ababa | ${s.brandName}`
   const description = p.seoDescription || `${p.summary} ${formatPrice(p)}. ${s.developerName} real estate in ${d.area}, Addis Ababa: request details or book a viewing.`.slice(0, 300)
-  return pageMetadata({ title, description, path: `/properties/${p.slug}`, siteName: s.brandName, image: data.images[0] })
+  const kw = keywords([p.title, `${d.name} ${d.area}`], withDeveloper(s.developerName, d.area), withDeveloper(s.developerName, d.name), [`${PROPERTY_TYPE_LABELS[p.propertyType].toLowerCase()} for sale in ${d.area}`])
+  return pageMetadata({ title, description, path: `/properties/${p.slug}`, siteName: s.brandName, image: data.images[0], keywords: kw })
 }
 
 export default async function PropertyPage({ params }: { params: Params }) {
