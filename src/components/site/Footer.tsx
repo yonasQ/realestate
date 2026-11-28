@@ -11,7 +11,7 @@ export function Footer({ settings, areas = [] }: { settings: PublicSettings; are
     <footer className="border-t border-line bg-sand text-ink">
       <div className="container-page grid gap-12 py-16 md:grid-cols-12 md:py-20">
         <div className="md:col-span-4">
-          <p className="font-display text-2xl font-bold tracking-[-0.04em] text-charcoal">{settings.brandName}</p>
+          <p className="font-display text-3xl text-charcoal">{settings.brandName}</p>
           <p className="mt-3 max-w-md text-sm leading-relaxed text-ink">
             {settings.brandName} is a real estate agent for {settings.developerName} in Addis Ababa, selling apartments and commercial shops in its developments.
           </p>
@@ -73,7 +73,7 @@ export function Footer({ settings, areas = [] }: { settings: PublicSettings; are
       <div className="container-page overflow-hidden" aria-hidden>
         <div
           data-wordmark={settings.brandName}
-          className="-mb-[0.18em] whitespace-nowrap font-display text-[clamp(3.5rem,13vw,11rem)] font-bold leading-none tracking-[-0.05em] text-[#d9e1db] before:content-[attr(data-wordmark)]"
+          className="-mb-[0.18em] whitespace-nowrap font-display text-[clamp(4rem,15vw,13rem)] leading-none tracking-[-0.02em] text-[#d9e1db] before:content-[attr(data-wordmark)]"
         />
       </div>
 

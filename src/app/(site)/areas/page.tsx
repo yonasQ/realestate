@@ -49,7 +49,7 @@ export default async function AreasPage() {
                   {cover ? <ResponsiveImage image={cover} fill priority={i < 3} sizes="(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw" alt="" /> : null}
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06221a]/85 via-[#06221a]/25 to-transparent" />
                   <span className="relative text-white">
-                    <span className="block font-display text-3xl font-semibold tracking-[-0.03em]">{a.name}</span>
+                    <span className="block font-display text-4xl">{a.name}</span>
                     <span className="mt-1 block text-sm text-white/85">
                       {a.listingCount} listing{a.listingCount === 1 ? '' : 's'} · {a.developments.length} development{a.developments.length === 1 ? '' : 's'}
                     </span>

@@ -73,7 +73,7 @@ export function Header({ brandName, brandTagline, overlay = false }: { brandName
             </svg>
           </span>
           <span className="flex flex-col">
-            <span className="font-display text-[1.35rem] font-bold tracking-[-0.04em]">{brandName}</span>
+            <span className="font-display text-[1.6rem] leading-none">{brandName}</span>
             {brandTagline ? (
               <span className={`mt-0.5 hidden text-xs font-medium sm:block ${transparent ? 'text-white/80' : 'text-stone'}`}>
                 {brandTagline}
@@ -125,7 +125,7 @@ export function Header({ brandName, brandTagline, overlay = false }: { brandName
                 <Link
                   href={item.href}
                   aria-current={isActive(item.href) ? 'page' : undefined}
-                  className="flex items-center justify-between border-b border-line py-4 font-display text-[1.75rem] font-semibold tracking-[-0.03em] text-charcoal"
+                  className="flex items-center justify-between border-b border-line py-4 font-display text-[2rem] text-charcoal"
                 >
                   {item.label}
                   <Icon name="arrowRight" className="text-bronze" />

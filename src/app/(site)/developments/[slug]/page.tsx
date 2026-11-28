@@ -86,7 +86,7 @@ export default async function DevelopmentPage({ params }: { params: Params }) {
           <h1 className="reveal reveal-delay-1 mt-3 text-5xl !text-white md:text-[5.5rem] md:leading-[0.98]">{d.name}</h1>
           {d.tagline ? <p className="reveal reveal-delay-2 mt-5 max-w-xl text-lg text-white/85">{d.tagline}</p> : null}
           <div className="reveal reveal-delay-2 mt-8 flex flex-col gap-3 sm:flex-row">
-            {units.length ? <a href="#units" className="btn btn-honey">View {units.length} unit type{units.length === 1 ? '' : 's'}</a> : null}
+            {units.length ? <a href="#units" className="btn btn-light">View {units.length} unit type{units.length === 1 ? '' : 's'}</a> : null}
             <a href="#inquire" className="btn btn-ghost-light">Book a site visit</a>
           </div>
         </div>

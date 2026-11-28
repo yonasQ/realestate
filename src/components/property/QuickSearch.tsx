@@ -8,7 +8,7 @@ import type { ListingFacets } from '@/lib/queries/catalog'
  */
 export function QuickSearch({ facets }: { facets: ListingFacets }) {
   return (
-    <form action="/properties" method="get" role="search" aria-label="Find a property" className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-[0_24px_60px_-28px_rgb(8_30_22/0.55)] sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto] lg:rounded-full lg:p-1.5 lg:gap-0 lg:bg-paper">
+    <form action="/properties" method="get" role="search" aria-label="Find a property" className="grid gap-px overflow-hidden rounded-2xl border border-line bg-line shadow-[0_20px_50px_-30px_rgb(8_30_22/0.35)] sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1fr_auto] lg:rounded-full lg:p-1.5 lg:gap-0 lg:bg-paper">
       <label className="flex flex-col bg-paper px-6 py-3.5 lg:border-r lg:border-line lg:last-of-type:border-r-0">
         <span className="text-sm font-medium text-stone">Property type</span>
         <select name="type" className="mt-1 cursor-pointer appearance-none bg-transparent py-1 text-base text-charcoal focus:outline-none" defaultValue="">

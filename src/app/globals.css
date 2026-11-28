@@ -20,8 +20,8 @@
   --color-success: #2f6b4f;
   --color-danger: #a33a2c;
 
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, 'Noto Sans Ethiopic', sans-serif;
-  --font-display: var(--font-bricolage), var(--font-figtree), ui-sans-serif, system-ui, sans-serif;
+  --font-sans: var(--font-geist), ui-sans-serif, system-ui, 'Noto Sans Ethiopic', sans-serif;
+  --font-display: var(--font-serif), ui-serif, Georgia, serif;
 
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
   --container-page: 84rem;
@@ -39,13 +39,22 @@
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
   }
+  /* Page and section titles in the editorial serif (regular weight only); smaller headings in the sans. */
   h1, h2, h3, h4 {
-    font-family: var(--font-display);
     color: var(--color-charcoal);
-    font-weight: 650;
-    letter-spacing: -0.035em;
-    line-height: 1.08;
     text-wrap: balance;
+  }
+  h1, h2 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    line-height: 1.02;
+  }
+  h3, h4 {
+    font-family: var(--font-sans);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+    line-height: 1.25;
   }
   p { text-wrap: pretty; }
   ::selection { background: var(--color-bronze-light); color: var(--color-charcoal); }
@@ -96,8 +105,11 @@
   .btn-accent:hover:not(:disabled) { background: var(--color-charcoal); }
   .btn-outline { border-color: var(--color-line); color: var(--color-charcoal); background: var(--color-paper); }
   .btn-outline:hover:not(:disabled) { border-color: var(--color-bronze); color: var(--color-bronze); }
-  .btn-honey { background: var(--color-honey); color: var(--color-charcoal); }
-  .btn-honey:hover:not(:disabled) { background: #e8a52c; }
+  /* Strong call to action: deep forest, with honey reserved for small highlights. */
+  .btn-honey { background: var(--color-charcoal); color: #fff; }
+  .btn-honey:hover:not(:disabled) { background: var(--color-bronze); }
+  .btn-light { background: #fff; color: var(--color-charcoal); }
+  .btn-light:hover:not(:disabled) { background: var(--color-mint); }
   .btn-ghost-light { border-color: rgb(255 255 255 / 0.55); color: #fff; backdrop-filter: blur(6px); background: rgb(255 255 255 / 0.08); }
   .btn-ghost-light:hover { background: #fff; color: var(--color-charcoal); }
 

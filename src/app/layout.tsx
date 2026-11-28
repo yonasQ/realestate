@@ -1,15 +1,11 @@
 import type { Metadata, Viewport } from 'next'
-import { Bricolage_Grotesque, Figtree } from 'next/font/google'
+import { Geist, Instrument_Serif } from 'next/font/google'
 import { siteUrl } from '@/lib/seo/site'
 import './globals.css'
 
-const bricolage = Bricolage_Grotesque({
-  subsets: ['latin'],
-  variable: '--font-bricolage',
-  display: 'swap',
-  axes: ['opsz', 'wdth'],
-})
-const figtree = Figtree({ subsets: ['latin'], variable: '--font-figtree', display: 'swap' })
+// Editorial serif for headlines (single weight: never bold it), clean grotesk for UI and body text.
+const serif = Instrument_Serif({ subsets: ['latin'], weight: '400', variable: '--font-serif', display: 'swap' })
+const geist = Geist({ subsets: ['latin'], variable: '--font-geist', display: 'swap' })
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl()),
@@ -29,7 +25,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${bricolage.variable} ${figtree.variable}`}>
+    <html lang="en" className={`${serif.variable} ${geist.variable}`}>
       <body className="min-h-dvh">{children}</body>
     </html>
   )

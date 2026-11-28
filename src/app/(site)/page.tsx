@@ -31,7 +31,10 @@ export default async function HomePage() {
     getFeaturedListings(6),
     getPublicDevelopments(),
   ])
-  const heroImage = settings.heroImage ?? developments.find((d) => d.cover)?.cover ?? null
+  // The hero photo is the admin's chosen image, else the first featured development, which the card then names.
+  const spotlightDev = developments.find((d) => d.featured && d.cover) ?? developments.find((d) => d.cover) ?? null
+  const heroImage = settings.heroImage ?? spotlightDev?.cover ?? null
+  const spotlight = settings.heroImage ? null : spotlightDev
   const showcase = developments.filter((d) => d.featured && d.cover).slice(0, 4)
   const shopCount = facets.types.find((t) => t.value === 'shop')?.count ?? 0
   // One representative photo per neighbourhood, taken from a development in that area.
@@ -41,39 +44,69 @@ export default async function HomePage() {
 
   return (
     <>
-      {/* Hero: the one bold moment. A full-bleed tower photo with the headline and search docked on it. */}
-      <section className="p-2 md:p-3" aria-labelledby="hero-heading">
-        <div className="hero-frame relative flex min-h-[calc(100svh-1rem)] flex-col justify-end bg-charcoal md:min-h-[min(calc(100svh-1.5rem),56rem)]">
-          {heroImage ? (
-            <ResponsiveImage image={heroImage} fill priority sizes="100vw" alt="" className="object-cover" />
-          ) : null}
-          {/* Scrims keep the white header and headline readable on any photo. */}
-          <div aria-hidden className="absolute inset-x-0 top-0 h-40 bg-gradient-to-b from-[#06221a]/60 to-transparent" />
-          <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06221a]/90 via-[#06221a]/35 to-transparent" />
-
-          <div className="container-page relative pb-6 pt-32 md:pb-10">
-            <h1 id="hero-heading" className="reveal max-w-4xl text-[2.9rem] leading-[0.98] text-white sm:text-7xl lg:text-[6.2rem]">
+      {/* Hero: editorial split. Headline and actions on the light canvas, one tall building photo beside them,
+          and the search docked underneath (a phone gets two direct actions instead of a four-field form). */}
+      <section className="container-page pb-16 pt-28 md:pb-24 md:pt-36" aria-labelledby="hero-heading">
+        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="lg:col-span-6">
+            <p className="reveal inline-flex items-center gap-2 rounded-full border border-line bg-paper py-1.5 pl-2 pr-4 text-sm text-ink">
+              <span className="flex h-6 w-6 items-center justify-center rounded-full bg-mint text-bronze"><Icon name="pin" size={14} /></span>
+              {settings.developerName} developments in Addis Ababa
+            </p>
+            <h1 id="hero-heading" className="reveal reveal-delay-1 mt-6 text-[3.4rem] leading-[0.98] sm:text-7xl xl:text-[5.6rem]">
               {settings.heroHeadline}
             </h1>
             {settings.heroSubheadline ? (
-              <p className="reveal reveal-delay-1 mt-6 max-w-xl text-lg leading-relaxed text-white/85">{settings.heroSubheadline}</p>
+              <p className="reveal reveal-delay-2 mt-6 max-w-lg text-lg leading-relaxed text-stone">{settings.heroSubheadline}</p>
             ) : null}
-            {/* Phones get two clear actions; the four-field search is too tall to sit on a phone-sized photo. */}
-            <div className="reveal reveal-delay-2 mt-8 flex flex-col gap-3 md:hidden">
-              <Link href="/properties" className="btn btn-honey">
-                <Icon name="search" size={18} /> Browse {facets.total} properties
+            <div className="reveal reveal-delay-2 mt-9 flex flex-col gap-3 sm:flex-row">
+              <Link href="/properties" className="btn btn-primary group/cta min-h-[3.4rem] pr-2 pl-6">
+                Browse {facets.total} properties
+                <span aria-hidden className="flex h-10 w-10 items-center justify-center rounded-full bg-white/15 transition-transform group-hover/cta:translate-x-0.5"><Icon name="arrowRight" size={18} /></span>
               </Link>
-              <Link href="/contact?type=viewing" className="btn btn-ghost-light">Book a viewing</Link>
+              <Link href="/contact?type=viewing" className="btn btn-outline min-h-[3.4rem]">Book a site viewing</Link>
             </div>
-            <div className="reveal reveal-delay-2 mt-10 hidden md:block"><QuickSearch facets={facets} /></div>
-            <p className="reveal reveal-delay-3 mt-5 hidden text-sm text-white/80 md:block">
-              {facets.total} listings across {developments.length} developments in {facets.areas.length} neighbourhoods.{' '}
-              <Link href="/contact?type=viewing" className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white">
-                Book a site viewing
+            <dl className="reveal reveal-delay-3 mt-12 grid max-w-md grid-cols-3 gap-6 border-t border-line pt-6">
+              {[
+                [facets.total, 'listings'],
+                [developments.length, 'developments'],
+                [facets.areas.length, 'neighbourhoods'],
+              ].map(([n, label]) => (
+                <div key={label}>
+                  <dt className="sr-only">{label}</dt>
+                  <dd>
+                    <span className="block font-display text-4xl text-charcoal">{n}</span>
+                    <span className="text-sm text-stone">{label}</span>
+                  </dd>
+                </div>
+              ))}
+            </dl>
+          </div>
+
+          <div className="relative lg:col-span-6">
+            <div className="rounded-media relative aspect-[4/5] bg-sand sm:aspect-[5/4] lg:aspect-[4/5] lg:max-h-[44rem] lg:w-full">
+              {heroImage ? <ResponsiveImage image={heroImage} fill priority sizes="(min-width: 1024px) 45vw, 100vw" alt="" /> : null}
+            </div>
+            {spotlight ? (
+              <Link
+                href={`/developments/${spotlight.slug}`}
+                className="group absolute bottom-4 left-4 right-4 flex items-center gap-4 rounded-2xl bg-paper/95 p-3 pr-4 shadow-[0_18px_40px_-20px_rgb(8_30_22/0.45)] backdrop-blur-sm sm:right-auto sm:max-w-sm md:bottom-6 md:left-6"
+              >
+                {spotlight.cover && spotlight.cover !== heroImage ? (
+                  <span className="relative hidden h-14 w-14 shrink-0 overflow-hidden rounded-xl sm:block">
+                    <ResponsiveImage image={spotlight.cover} fill sizes="56px" alt="" />
+                  </span>
+                ) : null}
+                <span className="min-w-0 flex-1">
+                  <span className="block text-xs text-stone">Featured development · {spotlight.area}</span>
+                  <span className="block truncate font-semibold text-charcoal">{spotlight.name}</span>
+                </span>
+                <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-charcoal text-white transition-colors group-hover:bg-bronze"><Icon name="arrowRight" size={16} /></span>
               </Link>
-            </p>
+            ) : null}
           </div>
         </div>
+        <div className="reveal reveal-delay-3 mt-12 hidden md:block"><QuickSearch facets={facets} /></div>
       </section>
 
       {/* Featured listings, with the bedroom and shop categories as quick filters */}
@@ -135,7 +168,7 @@ export default async function HomePage() {
                     <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-6 p-6 md:p-8">
                       <div className="text-white">
                         <p className="text-sm font-medium text-white/85">{d.area}, {BUILDING_TYPE_LABELS[d.buildingType].toLowerCase()}</p>
-                        <h3 className="mt-1 text-3xl text-white md:text-4xl">
+                        <h3 className="mt-1 font-display text-4xl font-normal tracking-[-0.01em] text-white md:text-5xl">
                           <Link href={`/developments/${d.slug}`} className="after:absolute after:inset-0 after:rounded-[20px]">{d.name}</Link>
                         </h3>
                       </div>
@@ -176,7 +209,7 @@ export default async function HomePage() {
                   {cover ? <ResponsiveImage image={cover} fill sizes="(min-width: 1024px) 33vw, 50vw" alt="" /> : null}
                   <span aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#06221a]/85 via-[#06221a]/25 to-transparent" />
                   <span className="relative text-white">
-                    <span className="block font-display text-2xl font-semibold tracking-[-0.03em] md:text-3xl">{a.value}</span>
+                    <span className="block font-display text-3xl md:text-4xl">{a.value}</span>
                     <span className="mt-0.5 block text-sm text-white/85">{a.count} listing{a.count === 1 ? '' : 's'}</span>
                   </span>
                 </Link>
@@ -199,7 +232,7 @@ export default async function HomePage() {
           <span aria-hidden className="absolute left-0 right-0 top-[1.2rem] hidden h-px bg-line lg:block" />
           {BUYING_STEPS.map((step, i) => (
             <li key={step.title} className="relative">
-              <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-charcoal font-display text-base font-semibold text-honey ring-8 ring-ivory" aria-hidden>{i + 1}</span>
+              <span className="relative flex h-10 w-10 items-center justify-center rounded-full bg-charcoal text-sm font-semibold text-honey ring-8 ring-ivory" aria-hidden>{i + 1}</span>
               <h3 className="mt-6 text-xl font-semibold tracking-[-0.025em]">{step.title}</h3>
               <p className="mt-3 text-[0.95rem] leading-relaxed text-stone">{step.text}</p>
             </li>
@@ -217,8 +250,8 @@ export default async function HomePage() {
               </div>
             ) : (
               <div className="flex aspect-[4/5] flex-col justify-end rounded-[20px] bg-charcoal p-10">
-                <p className="font-display text-7xl font-bold leading-none text-honey">“</p>
-                <p className="mt-4 font-display text-3xl font-semibold leading-tight tracking-[-0.03em] text-white">
+                <p className="font-display text-8xl leading-none text-honey">“</p>
+                <p className="mt-2 font-display text-4xl leading-tight text-white">
                   One point of contact from your first question to the day you receive your keys.
                 </p>
               </div>
