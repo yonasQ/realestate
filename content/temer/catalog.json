@@ -1689,7 +1689,8 @@
           "caption": "Exterior render of City Plus"
         }
       ],
-      "sortOrder": 0
+      "sortOrder": 0,
+      "description": "This one-bedroom apartment is in City Plus, a 3B+G+23 mixed-use building by Temer Properties in Sarbet, Addis Ababa. It has 76 m² of floor area, one bathroom and one private parking space.\n\nThe developer offers units fully finished or semi-finished. The developer's estimated delivery period is 36 months. Building amenities listed by the developer include elevators, private parking (1 space per unit), an EV charging station, a garbage chute and basement parking levels.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "city-plus-two-bedroom-apartment",
@@ -1714,7 +1715,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/sarbet-city-plus-two-bedroom/",
       "images": null,
-      "sortOrder": 10
+      "sortOrder": 10,
+      "description": "This two-bedroom apartment is in City Plus, a 3B+G+23 mixed-use building by Temer Properties in Sarbet, Addis Ababa. It has 100 m² of floor area, two bathrooms and one private parking space.\n\nThe developer offers units fully finished or semi-finished. The developer's estimated delivery period is 36 months. Building amenities listed by the developer include elevators, private parking (1 space per unit), an EV charging station, a garbage chute and basement parking levels.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "city-plus-three-bedroom-apartment",
@@ -1739,7 +1741,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/sarbet-city-plus-three-bedroom-apartment/",
       "images": null,
-      "sortOrder": 20
+      "sortOrder": 20,
+      "description": "This three-bedroom apartment is in City Plus, a 3B+G+23 mixed-use building by Temer Properties in Sarbet, Addis Ababa. It has 151 m² of floor area, two bathrooms and one private parking space.\n\nThe developer offers units fully finished or semi-finished. The developer's estimated delivery period is 36 months. Building amenities listed by the developer include elevators, private parking (1 space per unit), an EV charging station, a garbage chute and basement parking levels.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "blue-point-three-bedroom-apartment",
@@ -1764,7 +1767,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/sarbet-blue-point-three-bedroom-apartment/",
       "images": null,
-      "sortOrder": 30
+      "sortOrder": 30,
+      "description": "This three-bedroom apartment is in Blue Point, a B+G+21+T residential building by Temer Properties in Sarbet, Addis Ababa. It has 145 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 36 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "aware-sumeya-three-bedroom-apartment",
@@ -1789,7 +1793,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/aware-three-bedroom-apartment/",
       "images": null,
-      "sortOrder": 40
+      "sortOrder": 40,
+      "description": "This three-bedroom apartment is in Aware (Sumeya), a residential building by Temer Properties in Aware, Addis Ababa. It has up to 145 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 36 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "aware-sumeya-one-bedroom-apartment",
@@ -1813,7 +1818,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/aware-one-bedroom-apartment-3/",
       "images": null,
-      "sortOrder": 50
+      "sortOrder": 50,
+      "description": "This one-bedroom apartment is in Aware (Sumeya), a residential building by Temer Properties in Aware, Addis Ababa. It has 80 m² of floor area and one private parking space.\n\nThe developer's estimated delivery period is 36 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "gelan-commercial-center-shops",
@@ -1838,7 +1844,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/gelan-shopping-center/",
       "images": null,
-      "sortOrder": 60
+      "sortOrder": 60,
+      "description": "Commercial shop units are available in Gelan Commercial Center, a G+7 commercial building by Temer Properties in Gelan, Addis Ababa, with units of 17–452 m².\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, parking, an EV charging station and a garbage chute.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this space."
     },
     {
       "slug": "lycee-seken-one-bedroom-apartment",
@@ -1853,7 +1860,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "One-bedroom apartment of 63 m² at lycée seken, piassa.",
+      "summary": "One-bedroom apartment of 63 m² in Lycée Seken, a B+G+19+T residential building in Piassa, Addis Ababa.",
       "highlights": [
         "63 m² unit area",
         "1 bathroom",
@@ -1863,7 +1870,8 @@
       "reviewNotes": "Held as draft: listing fields say 86 m², listing text says 63 SQM. Confirm unit size.",
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/lycee-003-one-bedroom-apartment/",
       "images": null,
-      "sortOrder": 70
+      "sortOrder": 70,
+      "description": "This one-bedroom apartment is in Lycée Seken, a B+G+19+T residential building by Temer Properties in Piassa, Addis Ababa. It has 63 m² of floor area, one bathroom and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "lycee-seken-two-bedroom-apartment",
@@ -1878,7 +1886,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Two-bedroom apartment of 86 m² at lycée seken, piassa.",
+      "summary": "Two-bedroom apartment of 86 m² in Lycée Seken, a B+G+19+T residential building in Piassa, Addis Ababa.",
       "highlights": [
         "86 m² unit area",
         "1 bathroom",
@@ -1888,7 +1896,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/lycee-003-seken-three-bedroom/",
       "images": null,
-      "sortOrder": 80
+      "sortOrder": 80,
+      "description": "This two-bedroom apartment is in Lycée Seken, a B+G+19+T residential building by Temer Properties in Piassa, Addis Ababa. It has 86 m² of floor area, one bathroom and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "lycee-seken-three-bedroom-apartment",
@@ -1903,7 +1912,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Three-bedroom apartment of 146 m² at lycée seken, piassa.",
+      "summary": "Three-bedroom apartment of 146 m² in Lycée Seken, a B+G+19+T residential building in Piassa, Addis Ababa.",
       "highlights": [
         "146 m² unit area",
         "2 bathrooms",
@@ -1913,7 +1922,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/lycee-seken-seken-three-bedroom-2/",
       "images": null,
-      "sortOrder": 90
+      "sortOrder": 90,
+      "description": "This three-bedroom apartment is in Lycée Seken, a B+G+19+T residential building by Temer Properties in Piassa, Addis Ababa. It has 146 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "sarbet-au-two-bedroom-apartment",
@@ -1928,7 +1938,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Two-bedroom apartment of 130 m² at sarbet au, sarbet.",
+      "summary": "Two-bedroom apartment of 130 m² in Sarbet AU, a 2B+G+20+T residential building in Sarbet, Addis Ababa.",
       "highlights": [
         "130 m² unit area",
         "2 bathrooms",
@@ -1938,7 +1948,8 @@
       "reviewNotes": "Held as draft: titled 'Two BedRoom' but listing fields say 3 bedrooms, 130 m² (identical to the three-bedroom listing). Confirm unit mix.",
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/sarbet-au-two-bedroom-apartment/",
       "images": null,
-      "sortOrder": 100
+      "sortOrder": 100,
+      "description": "This two-bedroom apartment is in Sarbet AU, a 2B+G+20+T residential building by Temer Properties in Sarbet, Addis Ababa. It has 130 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "sarbet-au-three-bedroom-apartment",
@@ -1953,7 +1964,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Three-bedroom apartment of 130 m² at sarbet au, sarbet.",
+      "summary": "Three-bedroom apartment of 130 m² in Sarbet AU, a 2B+G+20+T residential building in Sarbet, Addis Ababa.",
       "highlights": [
         "130 m² unit area",
         "2 bathrooms",
@@ -1963,7 +1974,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/sarbet-au-three-bedroom-apartment/",
       "images": null,
-      "sortOrder": 110
+      "sortOrder": 110,
+      "description": "This three-bedroom apartment is in Sarbet AU, a 2B+G+20+T residential building by Temer Properties in Sarbet, Addis Ababa. It has 130 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "ayat-to-center-three-bedroom-apartment",
@@ -1978,7 +1990,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Three-bedroom apartment of 137 m² at ayat to center, ayat.",
+      "summary": "Three-bedroom apartment of 137 m² in Ayat To Center, a 3B+G+15 residential building in Ayat, Addis Ababa.",
       "highlights": [
         "137 m² unit area",
         "2 bathrooms",
@@ -1988,7 +2000,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/ayat-to-center-three-bedroom-apartment-2/",
       "images": null,
-      "sortOrder": 120
+      "sortOrder": 120,
+      "description": "This three-bedroom apartment is in Ayat To Center, a 3B+G+15 residential building by Temer Properties in Ayat, Addis Ababa. It has 137 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "arada-shopping-center-shops",
@@ -2012,7 +2025,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/arada-site-shops-2/",
       "images": null,
-      "sortOrder": 130
+      "sortOrder": 130,
+      "description": "Commercial shop units are available in Arada Shopping Center, a commercial building by Temer Properties in Piassa, Addis Ababa, with units from 10 m².\n\nThe developer's estimated delivery period is 16 months. Building amenities listed by the developer include an elevator, parking, an EV charging station and a garbage chute.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this space."
     },
     {
       "slug": "adwa-empire-shops",
@@ -2036,7 +2050,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/adwa-empire-shops/",
       "images": null,
-      "sortOrder": 140
+      "sortOrder": 140,
+      "description": "Commercial shop units are available in Adwa Empire, a 2B+G+5 commercial building by Temer Properties in Piassa, Addis Ababa, with units from 10 m².\n\nThe developer's estimated delivery period is 16 months. Building amenities listed by the developer include an elevator, parking, an EV charging station and a garbage chute.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this space."
     },
     {
       "slug": "adwa-ewket-shops",
@@ -2060,7 +2075,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/adwa-ewketshops-2/",
       "images": null,
-      "sortOrder": 150
+      "sortOrder": 150,
+      "description": "Commercial shop units are available in Adwa Ewket, a 2B+G+5 commercial building by Temer Properties in Piassa, Addis Ababa, with units from 10 m².\n\nThe developer's estimated delivery period is 16 months. Building amenities listed by the developer include an elevator, parking, an EV charging station and a garbage chute.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this space."
     },
     {
       "slug": "achante-three-bedroom-apartment",
@@ -2075,7 +2091,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Three-bedroom apartment of 137 m² at achante, ayat.",
+      "summary": "Three-bedroom apartment of 137 m² in Achante, a B+G+10+T residential building in Ayat, Addis Ababa.",
       "highlights": [
         "137 m² unit area",
         "2 bathrooms",
@@ -2085,7 +2101,8 @@
       "reviewNotes": "Held as draft: listing field says 214 m², outside the 111–137 m² range stated in the same listing. Confirm unit size.",
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/achantan-three-bedroom-apartment/",
       "images": null,
-      "sortOrder": 160
+      "sortOrder": 160,
+      "description": "This three-bedroom apartment is in Achante, a B+G+10+T residential building by Temer Properties in Ayat, Addis Ababa. It has 137 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "ayat-feres-bet-two-bedroom-apartment",
@@ -2100,7 +2117,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Two-bedroom apartment of 86 m² at ayat feres bet, ayat.",
+      "summary": "Two-bedroom apartment of 86 m² in Ayat Feres Bet, a 2B+G+16+T residential building in Ayat, Addis Ababa.",
       "highlights": [
         "86 m² unit area",
         "1 bathroom",
@@ -2110,7 +2127,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/ayatferesbet-two-bedroom-apartment/",
       "images": null,
-      "sortOrder": 170
+      "sortOrder": 170,
+      "description": "This two-bedroom apartment is in Ayat Feres Bet, a 2B+G+16+T residential building by Temer Properties in Ayat, Addis Ababa. It has 86 m² of floor area, one bathroom and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "ayat-feres-bet-three-bedroom-apartment",
@@ -2125,7 +2143,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Three-bedroom apartment of 120 m² at ayat feres bet, ayat.",
+      "summary": "Three-bedroom apartment of 120 m² in Ayat Feres Bet, a 2B+G+16+T residential building in Ayat, Addis Ababa.",
       "highlights": [
         "120 m² unit area",
         "2 bathrooms",
@@ -2135,7 +2153,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/ayat-feres-betthree-bedroom-apartment/",
       "images": null,
-      "sortOrder": 180
+      "sortOrder": 180,
+      "description": "This three-bedroom apartment is in Ayat Feres Bet, a 2B+G+16+T residential building by Temer Properties in Ayat, Addis Ababa. It has 120 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "sumale-tera-three-bedroom-apartment",
@@ -2150,7 +2169,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Three-bedroom apartment of 123 m² at sumale tera, piassa.",
+      "summary": "Three-bedroom apartment of 123 m² in Sumale Tera, a 2B+G+14+T residential building in Piassa, Addis Ababa.",
       "highlights": [
         "123 m² unit area",
         "2 bathrooms",
@@ -2160,7 +2179,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/sumaletera-three-bedroom-apartment/",
       "images": null,
-      "sortOrder": 190
+      "sortOrder": 190,
+      "description": "This three-bedroom apartment is in Sumale Tera, a 2B+G+14+T residential building by Temer Properties in Piassa, Addis Ababa. It has 123 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "ayat-lomiyad-four-bedroom-apartment",
@@ -2175,7 +2195,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Four-bedroom apartment of 154 m² at ayat lomiyad, ayat.",
+      "summary": "Four-bedroom apartment of 154 m² in Ayat Lomiyad, a residential building in Ayat, Addis Ababa.",
       "highlights": [
         "154 m² unit area",
         "2 bathrooms",
@@ -2185,7 +2205,8 @@
       "reviewNotes": "Held as draft: titled 'Four BedRoom' but listing fields say 3 bedrooms, 154 m² (identical to the three-bedroom listing).",
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/ayat-lomiyad-four-bedroom-apartment/",
       "images": null,
-      "sortOrder": 200
+      "sortOrder": 200,
+      "description": "This four-bedroom apartment is in Ayat Lomiyad, a residential building by Temer Properties in Ayat, Addis Ababa. It has 154 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "ayat-lomiyad-three-bedroom-apartment",
@@ -2200,7 +2221,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Three-bedroom apartment of 154 m² at ayat lomiyad, ayat.",
+      "summary": "Three-bedroom apartment of 154 m² in Ayat Lomiyad, a residential building in Ayat, Addis Ababa.",
       "highlights": [
         "154 m² unit area",
         "2 bathrooms",
@@ -2210,7 +2231,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/ayat-lomiyad-three-bedroom-apartment-2/",
       "images": null,
-      "sortOrder": 210
+      "sortOrder": 210,
+      "description": "This three-bedroom apartment is in Ayat Lomiyad, a residential building by Temer Properties in Ayat, Addis Ababa. It has 154 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "ayat-lomiyad-two-bedroom-apartment",
@@ -2225,7 +2247,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Two-bedroom apartment of 129 m² at ayat lomiyad, ayat.",
+      "summary": "Two-bedroom apartment of 129 m² in Ayat Lomiyad, a residential building in Ayat, Addis Ababa.",
       "highlights": [
         "129 m² unit area",
         "1 bathroom",
@@ -2235,7 +2257,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/ayatlomiyad-two-bedroom-apartment/",
       "images": null,
-      "sortOrder": 220
+      "sortOrder": 220,
+      "description": "This two-bedroom apartment is in Ayat Lomiyad, a residential building by Temer Properties in Ayat, Addis Ababa. It has 129 m² of floor area, one bathroom and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "aware-4-kilo-two-bedroom-apartment",
@@ -2250,7 +2273,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Two-bedroom apartment of 120 m² at aware – 4 kilo, 4 kilo.",
+      "summary": "Two-bedroom apartment of 120 m² in Aware – 4 Kilo, a 2B+G+20+T residential building in 4 Kilo, Addis Ababa.",
       "highlights": [
         "120 m² unit area",
         "1 bathroom",
@@ -2260,7 +2283,8 @@
       "reviewNotes": "Developer status 'On Hold'.",
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/aware-4kilo-two-bedroom-apartment/",
       "images": null,
-      "sortOrder": 230
+      "sortOrder": 230,
+      "description": "This two-bedroom apartment is in Aware – 4 Kilo, a 2B+G+20+T residential building by Temer Properties in 4 Kilo, Addis Ababa. It has 120 m² of floor area, one bathroom and one private parking space.\n\nThe developer's estimated delivery period is 18 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "aware-4-kilo-three-bedroom-apartment",
@@ -2275,7 +2299,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Three-bedroom apartment of 146 m² at aware – 4 kilo, 4 kilo.",
+      "summary": "Three-bedroom apartment of 146 m² in Aware – 4 Kilo, a 2B+G+20+T residential building in 4 Kilo, Addis Ababa.",
       "highlights": [
         "146 m² unit area",
         "2 bathrooms",
@@ -2285,7 +2309,8 @@
       "reviewNotes": "Development held as draft pending status confirmation.",
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/aware-4-kilo-three-bedroom-apartment/",
       "images": null,
-      "sortOrder": 240
+      "sortOrder": 240,
+      "description": "This three-bedroom apartment is in Aware – 4 Kilo, a 2B+G+20+T residential building by Temer Properties in 4 Kilo, Addis Ababa. It has 146 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 18 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "sarbet-seken-three-bedroom-apartment",
@@ -2300,7 +2325,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Three-bedroom apartment of 133 m² at sarbet seken, sarbet.",
+      "summary": "Three-bedroom apartment of 133 m² in Sarbet Seken, a 2B+G+20+T residential building in Sarbet, Addis Ababa.",
       "highlights": [
         "133 m² unit area",
         "2 bathrooms",
@@ -2310,7 +2335,8 @@
       "reviewNotes": "Development location unconfirmed.",
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/sarbet-three-bedroom-apartment-2/",
       "images": null,
-      "sortOrder": 250
+      "sortOrder": 250,
+      "description": "This three-bedroom apartment is in Sarbet Seken, a 2B+G+20+T residential building by Temer Properties in Sarbet, Addis Ababa. It has 133 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 30 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "haile-garment-three-bedroom-apartment",
@@ -2325,7 +2351,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Three-bedroom apartment of 139 m² at haile garment, garment.",
+      "summary": "Three-bedroom apartment of 139 m² in Haile Garment, a 2B+G+20 with commercial podium mixed-use building in Garment, Addis Ababa.",
       "highlights": [
         "139 m² unit area",
         "2 bathrooms",
@@ -2335,7 +2361,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/haile-garment-three-bedroom-apartment/",
       "images": null,
-      "sortOrder": 260
+      "sortOrder": 260,
+      "description": "This three-bedroom apartment is in Haile Garment, a 2B+G+20 with commercial podium mixed-use building by Temer Properties in Garment, Addis Ababa. It has 139 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 18 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "lycee-new-road-three-bedroom-apartment",
@@ -2350,7 +2377,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Three-bedroom apartment of 139 m² at lycée new road, piassa.",
+      "summary": "Three-bedroom apartment of 139 m² in Lycée New Road, a residential building in Piassa, Addis Ababa.",
       "highlights": [
         "139 m² unit area",
         "2 bathrooms",
@@ -2360,7 +2387,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/lycee-newroad-three-bedroom-apartment-2-2/",
       "images": null,
-      "sortOrder": 270
+      "sortOrder": 270,
+      "description": "This three-bedroom apartment is in Lycée New Road, a residential building by Temer Properties in Piassa, Addis Ababa. It has 139 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 36 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "lycee-new-road-two-bedroom-apartment",
@@ -2385,7 +2413,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/lycee-newroad-three-bedroom-apartment-2/",
       "images": null,
-      "sortOrder": 280
+      "sortOrder": 280,
+      "description": "This two-bedroom apartment is in Lycée New Road, a residential building by Temer Properties in Piassa, Addis Ababa. It has 99 m² of floor area, one bathroom and one private parking space.\n\nThe developer's estimated delivery period is 36 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "lycee-burat-three-bedroom-apartment",
@@ -2400,7 +2429,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Three-bedroom apartment of 116 m² at lycée burat, piassa.",
+      "summary": "Three-bedroom apartment of 116 m² in Lycée Burat, a residential building in Piassa, Addis Ababa.",
       "highlights": [
         "116 m² unit area",
         "2 bathrooms",
@@ -2410,7 +2439,8 @@
       "reviewNotes": "116 m² conflicts with the 46–75 m² building range on the same listing.",
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/lycee-burat-three-bedroom-apartment/",
       "images": null,
-      "sortOrder": 290
+      "sortOrder": 290,
+      "description": "This three-bedroom apartment is in Lycée Burat, a residential building by Temer Properties in Piassa, Addis Ababa. It has 116 m² of floor area, two bathrooms and one private parking space.\n\nThe developer's estimated delivery period is 42 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "lycee-burat-two-bedroom-apartment",
@@ -2425,7 +2455,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "Two-bedroom apartment of 116 m² at lycée burat, piassa.",
+      "summary": "Two-bedroom apartment of 116 m² in Lycée Burat, a residential building in Piassa, Addis Ababa.",
       "highlights": [
         "116 m² unit area",
         "1 bathroom",
@@ -2435,7 +2465,8 @@
       "reviewNotes": "Same 116 m² as the three-bedroom listing; likely copy error.",
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/lycee-burat-two-bedroom-apartment/",
       "images": null,
-      "sortOrder": 300
+      "sortOrder": 300,
+      "description": "This two-bedroom apartment is in Lycée Burat, a residential building by Temer Properties in Piassa, Addis Ababa. It has 116 m² of floor area, one bathroom and one private parking space.\n\nThe developer's estimated delivery period is 42 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     },
     {
       "slug": "lycee-burat-one-bedroom-apartment",
@@ -2450,7 +2481,7 @@
       "sizeMinSqm": null,
       "sizeMaxSqm": null,
       "parkingSpaces": 1,
-      "summary": "One-bedroom apartment of 75 m² at lycée burat, piassa.",
+      "summary": "One-bedroom apartment of 75 m² in Lycée Burat, a residential building in Piassa, Addis Ababa.",
       "highlights": [
         "75 m² unit area",
         "1 bathroom",
@@ -2460,7 +2491,8 @@
       "reviewNotes": null,
       "sourceUrl": "https://temerproperties.com/apartment-for-sale/lycee-burat-one-bedroom-apartment/",
       "images": null,
-      "sortOrder": 310
+      "sortOrder": 310,
+      "description": "This one-bedroom apartment is in Lycée Burat, a residential building by Temer Properties in Piassa, Addis Ababa. It has 75 m² of floor area, one bathroom and one private parking space.\n\nThe developer's estimated delivery period is 42 months. Building amenities listed by the developer include an elevator, dedicated parking, an EV charging station, a garbage chute, CCTV surveillance in common areas and underground water storage.\n\nPrices and payment plans are confirmed directly by Temer Properties. Send an inquiry or book a site viewing and I will get you the current price, payment schedule and availability for this unit."
     }
   ]
 }
