@@ -282,9 +282,7 @@ export default async function HomePage() {
       </section>
 
       <FaqSection
-        brand={settings.brandName}
         developer={settings.developerName}
-        relationship={settings.relationshipStatement}
         areas={facets.areas.map((x) => x.value)}
       />
 
@@ -331,14 +329,10 @@ function ValueSection({ developments }: { developments: number }) {
  * Answers to what buyers search for about the developer. Every answer stays within what the
  * developer publishes; prices and plan terms are always deferred to written confirmation.
  */
-function FaqSection({ brand, developer, relationship, areas }: { brand: string; developer: string; relationship: string; areas: string[] }) {
+function FaqSection({ developer, areas }: { developer: string; areas: string[] }) {
   const short = developer.replace(/\s+Properties$/, '')
   const areaList = areas.length > 1 ? `${areas.slice(0, -1).join(', ')} and ${areas.at(-1)}` : areas.join('')
   const faqs = [
-    {
-      q: `Is ${brand} the same company as ${developer} (${short} Real Estate)?`,
-      a: `No. ${relationship}`,
-    },
     {
       q: `Where are ${developer} apartments in Addis Ababa?`,
       a: `${developer} currently has developments listed here in ${areaList}. Each neighbourhood page shows its buildings, unit sizes and delivery estimates.`,
