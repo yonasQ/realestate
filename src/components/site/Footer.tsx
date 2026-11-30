@@ -50,14 +50,16 @@ export function Footer({ settings, areas = [] }: { settings: PublicSettings; are
             {settings.email ? <li><a className="link-underline" href={`mailto:${settings.email}`}>{settings.email}</a></li> : null}
             <li><Link className="link-underline" href="/contact">Send an inquiry</Link></li>
           </ul>
-          <div className="mt-8 border-t border-line pt-6 text-xs leading-relaxed text-stone">
-            <p className="font-semibold text-ink">{settings.developerName} sales office</p>
-            {settings.developerAddress ? <p className="mt-2">{settings.developerAddress}</p> : null}
-            <p className="mt-1">
-              {settings.developerHotline ? <>Hotline <a className="link-underline" href={telHref(settings.developerHotline) ?? undefined}>{settings.developerHotline}</a></> : null}
-              {settings.developerPhone ? <> · <a className="link-underline" href={telHref(settings.developerPhone) ?? undefined}>{settings.developerPhone}</a></> : null}
-            </p>
-          </div>
+          {settings.developerAddress || settings.developerHotline || settings.developerPhone ? (
+            <div className="mt-8 border-t border-line pt-6 text-xs leading-relaxed text-stone">
+              <p className="font-semibold text-ink">{settings.developerName} sales office</p>
+              {settings.developerAddress ? <p className="mt-2">{settings.developerAddress}</p> : null}
+              <p className="mt-1">
+                {settings.developerHotline ? <>Hotline <a className="link-underline" href={telHref(settings.developerHotline) ?? undefined}>{settings.developerHotline}</a></> : null}
+                {settings.developerPhone ? <> · <a className="link-underline" href={telHref(settings.developerPhone) ?? undefined}>{settings.developerPhone}</a></> : null}
+              </p>
+            </div>
+          ) : null}
           {social.length ? (
             <ul className="mt-6 flex flex-wrap gap-4 text-sm font-semibold capitalize">
               {social.map(([name, url]) => (

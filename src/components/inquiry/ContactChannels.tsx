@@ -4,11 +4,13 @@ import type { PublicSettings } from '@/lib/queries/settings'
 
 /**
  * Direct contact options. Realtor channels appear only once configured in
- * /admin/settings; the developer's sales office is always shown, clearly labelled.
+ * /admin/settings; the developer's sales office appears, clearly labelled, only when
+ * an address or number for it is set.
  */
 export function ContactChannels({ settings, className = '', subject }: { settings: PublicSettings; className?: string; subject?: string }) {
   const tel = telHref(settings.phone)
   const wa = whatsappHref(settings.whatsapp, subject ? `Hello, I am interested in ${subject}.` : undefined)
+  const showOffice = Boolean(settings.developerAddress || settings.developerHotline || settings.developerPhone)
   return (
     <div className={className}>
       {tel || wa || settings.email ? (
@@ -24,14 +26,16 @@ export function ContactChannels({ settings, className = '', subject }: { setting
           ) : null}
         </ul>
       ) : null}
-      <div className="mt-8 border-l-2 border-bronze pl-5 text-sm leading-relaxed text-stone">
-        <p className="font-semibold text-charcoal">{settings.developerName} sales office</p>
-        {settings.developerAddress ? <p>{settings.developerAddress}</p> : null}
-        <p>
-          {settings.developerHotline ? <>Hotline <a className="font-semibold text-charcoal" href={telHref(settings.developerHotline) ?? undefined}>{settings.developerHotline}</a></> : null}
-          {settings.developerPhone ? <> · <a className="font-semibold text-charcoal" href={telHref(settings.developerPhone) ?? undefined}>{settings.developerPhone}</a></> : null}
-        </p>
-      </div>
+      {showOffice ? (
+        <div className="mt-8 border-l-2 border-bronze pl-5 text-sm leading-relaxed text-stone">
+          <p className="font-semibold text-charcoal">{settings.developerName} sales office</p>
+          {settings.developerAddress ? <p>{settings.developerAddress}</p> : null}
+          <p>
+            {settings.developerHotline ? <>Hotline <a className="font-semibold text-charcoal" href={telHref(settings.developerHotline) ?? undefined}>{settings.developerHotline}</a></> : null}
+            {settings.developerPhone ? <> · <a className="font-semibold text-charcoal" href={telHref(settings.developerPhone) ?? undefined}>{settings.developerPhone}</a></> : null}
+          </p>
+        </div>
+      ) : null}
     </div>
   )
 }
