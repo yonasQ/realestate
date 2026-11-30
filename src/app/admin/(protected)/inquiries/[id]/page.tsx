@@ -4,6 +4,7 @@ import { z } from 'zod'
 import { StatusBadge } from '@/components/admin/fields'
 import { InquiryStatusForm } from '@/components/admin/InquiryStatusForm'
 import { getInquiry } from '@/lib/admin/queries'
+import { channelLabel } from '@/lib/attribution'
 import { CONTACT_METHOD_LABELS, INQUIRY_TYPE_LABELS, VIEWING_WINDOW_LABELS, type ViewingWindow } from '@/lib/domain'
 import { formatDate, telHref, whatsappHref } from '@/lib/format'
 import { retryDeliveryAction } from '../../actions'
@@ -35,6 +36,10 @@ export default async function InquiryDetail({ params }: { params: Promise<{ id: 
             <div><dt className="text-xs text-stone">Phone</dt><dd>{i.phone ? <a className="underline" href={tel ?? undefined}>{i.phone}</a> : '—'}{wa ? <> · <a className="underline" href={wa} target="_blank" rel="noopener noreferrer">WhatsApp</a></> : null}</dd></div>
             <div><dt className="text-xs text-stone">Email</dt><dd>{i.email ? <a className="underline" href={`mailto:${i.email}?subject=${encodeURIComponent(`Your inquiry ${i.reference}`)}`}>{i.email}</a> : '—'}</dd></div>
             <div><dt className="text-xs text-stone">Preferred contact</dt><dd>{CONTACT_METHOD_LABELS[i.preferredContact]}</dd></div>
+            <div><dt className="text-xs text-stone">Source</dt><dd>
+              {channelLabel(i.channel ?? 'untracked')}{i.utmMedium ? ` · ${i.utmMedium}` : ''}{i.utmCampaign ? ` · ${i.utmCampaign}` : ''}
+              {i.referrerHost || i.landingPath ? <span className="block text-xs text-stone">{[i.referrerHost ? `via ${i.referrerHost}` : null, i.landingPath ? `landed on ${i.landingPath}` : null].filter(Boolean).join(', ')}</span> : null}
+            </dd></div>
             {i.preferredDate ? <div><dt className="text-xs text-stone">Requested viewing</dt><dd>{formatDate(`${i.preferredDate}T12:00:00Z`, { dateStyle: 'full' })}{i.preferredWindow ? `, ${VIEWING_WINDOW_LABELS[i.preferredWindow as ViewingWindow] ?? i.preferredWindow}` : ''}</dd></div> : null}
           </dl>
           <div className="rounded-2xl border border-line bg-paper p-6">

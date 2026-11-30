@@ -15,6 +15,13 @@
       "when": 1791808895088,
       "tag": "0001_price_check_nulls",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796025086769,
+      "tag": "0002_inquiry_attribution",
+      "breakpoints": true
     }
   ]
 }

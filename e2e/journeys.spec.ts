@@ -63,6 +63,9 @@ test.describe('customer journeys', () => {
   })
 
   test('4. submit an inquiry for a specific property', async ({ page }) => {
+    // Arrive from a tagged campaign link, browse on, then inquire: the source travels with the inquiry.
+    await page.goto('/?utm_source=ig&utm_medium=social&utm_campaign=e2e-blue-point')
+    await page.waitForFunction(() => localStorage.getItem('th.attribution') !== null)
     await page.goto('/properties/blue-point-three-bedroom-apartment')
     const form = page.getByRole('form', { name: 'Inquiry' })
     await form.getByLabel('Full name').fill('E2E Buyer')
@@ -76,10 +79,11 @@ test.describe('customer journeys', () => {
     const ref = (await status.locator('strong').textContent())!
     expect(ref).toMatch(/^INQ-/)
     const db = sql()
-    const rows = await db`SELECT type, subject_label, phone, consent_at FROM inquiries WHERE reference = ${ref}`
+    const rows = await db`SELECT type, subject_label, phone, consent_at, channel, utm_campaign, landing_path FROM inquiries WHERE reference = ${ref}`
     await db.end()
     expect(rows).toHaveLength(1)
     expect(rows[0]).toMatchObject({ type: 'property', subject_label: 'Three-Bedroom Apartment, Blue Point', phone: '+251911000111' })
+    expect(rows[0]).toMatchObject({ channel: 'instagram', utm_campaign: 'e2e-blue-point', landing_path: '/' })
   })
 
   test('5. request a viewing (with date validation)', async ({ page }) => {

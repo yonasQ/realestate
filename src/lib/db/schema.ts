@@ -285,6 +285,13 @@ export const inquiries = pgTable(
     consentAt: timestamp('consent_at', { withTimezone: true }).notNull(),
     consentVersion: text('consent_version').notNull(),
     sourcePath: text('source_path'),
+    /** Marketing attribution (see src/lib/attribution.ts). channel is derived for grouping; the rest is as received. */
+    channel: text('channel'),
+    utmSource: text('utm_source'),
+    utmMedium: text('utm_medium'),
+    utmCampaign: text('utm_campaign'),
+    referrerHost: text('referrer_host'),
+    landingPath: text('landing_path'),
     ipHash: text('ip_hash'),
     userAgent: text('user_agent'),
     status: text('status').$type<InquiryStatus>().notNull().default('new'),

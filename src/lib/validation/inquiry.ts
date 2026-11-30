@@ -5,7 +5,7 @@ import { CONTACT_METHODS, INQUIRY_TYPES, VIEWING_WINDOWS } from '@/lib/domain'
  * Inquiry validation shared by the browser form (instant feedback) and the API
  * (authoritative). Server-side parsing is the security boundary.
  */
-export const CONSENT_VERSION = '2026-10-v1'
+export const CONSENT_VERSION = '2026-11-v2'
 export const VIEWING_HORIZON_DAYS = 180
 export const MIN_FILL_MS = 2500
 
@@ -13,6 +13,19 @@ const SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/
 // Strip control characters (incl. CR/LF, which matter for email headers).
 const clean = (s: string) => s.replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f\u007f]/g, '').trim()
 const oneLine = (s: string) => clean(s).replace(/[\r\n\t]+/g, ' ').replace(/\s{2,}/g, ' ')
+
+// Attribution is best-effort context, never a reason to refuse an inquiry: invalid parts become undefined.
+const attrText = (max: number) => z.string().transform(oneLine).pipe(z.string().min(1).max(max)).optional().catch(undefined)
+const attributionSchema = z
+  .object({
+    utmSource: attrText(100),
+    utmMedium: attrText(100),
+    utmCampaign: attrText(150),
+    referrerHost: z.string().max(253).regex(/^[a-z0-9.-]+$/).optional().catch(undefined),
+    landingPath: z.string().max(300).regex(/^\/[^\s]*$/).optional().catch(undefined),
+  })
+  .optional()
+  .catch(undefined)
 
 /** Today's date in Addis Ababa as YYYY-MM-DD. */
 export function addisToday(now: Date = new Date()): string {
@@ -99,6 +112,7 @@ export const inquiryInputSchema = z
     elapsedMs: z.number().int().nonnegative().max(86_400_000 * 7).optional(),
     turnstileToken: z.string().max(4096).optional(),
     sourcePath: z.string().max(300).regex(/^\//).optional(),
+    attribution: attributionSchema,
   })
   .superRefine((v, ctx) => {
     if (!v.email && !v.phone) {

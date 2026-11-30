@@ -2,6 +2,7 @@
 
 import { useEffect, useId, useRef, useState, useSyncExternalStore } from 'react'
 import { Icon } from '@/components/ui/Icon'
+import { readAttribution } from '@/lib/attribution'
 import {
   CONTACT_METHOD_LABELS,
   CONTACT_METHODS,
@@ -107,6 +108,7 @@ export function InquiryForm({ defaultMode = 'inquiry', fixedSubject, subjects, d
       elapsedMs: Math.max(0, Date.now() - mountedAt.current),
       turnstileToken,
       sourcePath: window.location.pathname,
+      attribution: readAttribution(),
     }
 
     const parsed = inquiryInputSchema.safeParse(payload)

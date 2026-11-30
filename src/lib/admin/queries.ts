@@ -1,5 +1,5 @@
 import 'server-only'
-import { and, asc, desc, eq, ilike, or, sql } from 'drizzle-orm'
+import { and, asc, desc, eq, gt, ilike, isNull, or, sql } from 'drizzle-orm'
 import { db } from '@/lib/db/client'
 import { developmentImages, developments, inquiries, media, properties, propertyImages, siteSettings } from '@/lib/db/schema'
 import type { ContentStatus, InquiryStatus } from '@/lib/domain'
@@ -19,11 +19,15 @@ export async function dashboardStats() {
   return row
 }
 
-export async function listInquiries(opts: { status?: InquiryStatus; q?: string; page: number; pageSize?: number }) {
+/** Inquiries received before attribution was recorded have no channel. */
+export const UNTRACKED_CHANNEL = 'untracked'
+
+export async function listInquiries(opts: { status?: InquiryStatus; q?: string; channel?: string; page: number; pageSize?: number }) {
   const pageSize = opts.pageSize ?? 25
   const conds = []
   if (opts.status) conds.push(eq(inquiries.status, opts.status))
   else conds.push(sql`${inquiries.status} <> 'spam'`)
+  if (opts.channel) conds.push(opts.channel === UNTRACKED_CHANNEL ? isNull(inquiries.channel) : eq(inquiries.channel, opts.channel))
   if (opts.q) {
     const p = `%${escapeLike(opts.q)}%`
     conds.push(or(ilike(inquiries.name, p), ilike(inquiries.email, p), ilike(inquiries.phone, p), ilike(inquiries.reference, p), ilike(inquiries.subjectLabel, p)))
@@ -37,6 +41,8 @@ export async function listInquiries(opts: { status?: InquiryStatus; q?: string; 
       type: inquiries.type,
       name: inquiries.name,
       subjectLabel: inquiries.subjectLabel,
+      channel: inquiries.channel,
+      utmCampaign: inquiries.utmCampaign,
       preferredDate: inquiries.preferredDate,
       status: inquiries.status,
       deliveryStatus: inquiries.deliveryStatus,
@@ -48,6 +54,18 @@ export async function listInquiries(opts: { status?: InquiryStatus; q?: string; 
     .limit(pageSize)
     .offset((opts.page - 1) * pageSize)
   return { rows, total, pageCount: Math.max(1, Math.ceil(total / pageSize)) }
+}
+
+/** Non-spam inquiries per channel over the last `days` days, most first. */
+export async function inquiryChannelCounts(days = 90): Promise<{ channel: string; count: number }[]> {
+  // Inline the constant: as a bind parameter each occurrence becomes $n, and Postgres can't match GROUP BY to SELECT.
+  const channel = sql<string>`coalesce(${inquiries.channel}, ${sql.raw(`'${UNTRACKED_CHANNEL}'`)})`
+  return db()
+    .select({ channel, count: sql<number>`count(*)::int` })
+    .from(inquiries)
+    .where(and(sql`${inquiries.status} <> 'spam'`, gt(inquiries.createdAt, sql`now() - make_interval(days => ${days})`)))
+    .groupBy(channel)
+    .orderBy(desc(sql`count(*)`), channel)
 }
 
 export async function getInquiry(id: string) {

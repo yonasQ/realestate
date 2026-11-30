@@ -15,6 +15,7 @@ export default async function PrivacyPage() {
       <ul>
         <li><strong>Information you send me</strong> through inquiry and viewing forms: your name, phone number and/or email address, preferred contact method, preferred viewing date and time, the property or development you asked about, and your message.</li>
         <li><strong>Consent record</strong>: the date and time you agreed to be contacted.</li>
+        <li><strong>How you found this site</strong>: if you arrived from a link with campaign tags, an ad, or another website, your browser keeps that source (for example “Instagram” or the referring site’s domain) and the page you landed on for up to 30 days. It is sent only with an inquiry you submit, so I know which channels help buyers find me.</li>
         <li><strong>Technical data for security</strong>: a one-way, keyed hash of your IP address (not the address itself) and your browser’s user-agent string, used to prevent spam and abuse.</li>
       </ul>
       <p>The site does not use advertising cookies or cross-site tracking. If privacy-friendly analytics are enabled, they are cookieless and record only aggregated page views.</p>

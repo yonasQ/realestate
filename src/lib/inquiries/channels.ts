@@ -1,6 +1,7 @@
 import 'server-only'
 import { createHmac } from 'node:crypto'
 import nodemailer, { type Transporter } from 'nodemailer'
+import { channelLabel } from '@/lib/attribution'
 import { env } from '@/lib/env'
 import type { Inquiry } from '@/lib/db/schema'
 import { CONTACT_METHOD_LABELS, INQUIRY_TYPE_LABELS, VIEWING_WINDOW_LABELS, type ViewingWindow } from '@/lib/domain'
@@ -54,6 +55,7 @@ export function inquirySummaryLines(i: Inquiry): [string, string][] {
   ]
   if (i.preferredDate) rows.push(['Preferred date', formatDate(`${i.preferredDate}T12:00:00Z`, { dateStyle: 'full' })])
   if (i.preferredWindow) rows.push(['Time of day', VIEWING_WINDOW_LABELS[i.preferredWindow as ViewingWindow] ?? i.preferredWindow])
+  rows.push(['Source', [channelLabel(i.channel), i.utmCampaign].filter(Boolean).join(' · ')])
   rows.push(['Received', formatDate(i.createdAt, { dateStyle: 'medium', timeStyle: 'short' }) + ' (Addis Ababa)'])
   return rows
 }
@@ -115,6 +117,7 @@ export async function sendWebhook(i: Inquiry): Promise<void> {
     preferredDate: i.preferredDate,
     preferredWindow: i.preferredWindow,
     message: i.message,
+    attribution: { channel: i.channel, utmSource: i.utmSource, utmMedium: i.utmMedium, utmCampaign: i.utmCampaign, referrerHost: i.referrerHost, landingPath: i.landingPath },
     consentAt: i.consentAt,
     createdAt: i.createdAt,
   })

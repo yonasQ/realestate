@@ -1,6 +1,7 @@
 import 'server-only'
 import { createHash, randomInt } from 'node:crypto'
 import { and, eq, or } from 'drizzle-orm'
+import { inquiryChannel } from '@/lib/attribution'
 import { db } from '@/lib/db/client'
 import { developments, inquiries, properties } from '@/lib/db/schema'
 import { ENQUIRABLE_AVAILABILITIES } from '@/lib/domain'
@@ -89,6 +90,8 @@ export async function createInquiry(input: InquiryInput, ctx: CreateInquiryConte
   const now = ctx.now ?? new Date()
   const subject = await resolveSubject(input)
   const fingerprint = inquiryFingerprint(input, subject.propertyId ?? subject.developmentId, now)
+  const attr = input.attribution
+  const { channel, medium } = inquiryChannel(attr)
 
   for (let attempt = 0; attempt < 3; attempt++) {
     const reference = generateReference()
@@ -112,6 +115,12 @@ export async function createInquiry(input: InquiryInput, ctx: CreateInquiryConte
         consentAt: now,
         consentVersion: CONSENT_VERSION,
         sourcePath: input.sourcePath ?? null,
+        channel,
+        utmSource: attr?.utmSource ?? null,
+        utmMedium: medium,
+        utmCampaign: attr?.utmCampaign ?? null,
+        referrerHost: attr?.referrerHost ?? null,
+        landingPath: attr?.landingPath ?? null,
         ipHash: ctx.ipHash,
         userAgent: ctx.userAgent?.slice(0, 300) ?? null,
         createdAt: now,

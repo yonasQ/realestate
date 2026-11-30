@@ -1,5 +1,6 @@
 import { connection } from 'next/server'
 import Script from 'next/script'
+import { AttributionCapture } from '@/components/site/AttributionCapture'
 import { Footer } from '@/components/site/Footer'
 import { HeaderSlot } from '@/components/site/HeaderSlot'
 import { getAreas } from '@/lib/queries/areas'
@@ -23,6 +24,7 @@ export default async function SiteLayout({ children }: { children: React.ReactNo
       <HeaderSlot brandName={settings.brandName} brandTagline={settings.brandTagline} />
       <main id="main">{children}</main>
       <Footer settings={settings} areas={areaLinks} />
+      <AttributionCapture />
       {plausible ? (
         <Script
           defer

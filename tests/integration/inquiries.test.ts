@@ -2,6 +2,7 @@ import { createServer, type Server } from 'node:http'
 import { randomUUID } from 'node:crypto'
 import { eq, sql } from 'drizzle-orm'
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest'
+import { inquiryChannelCounts, listInquiries } from '@/lib/admin/queries'
 import { closeDb, db } from '@/lib/db/client'
 import { inquiries } from '@/lib/db/schema'
 import { resetEnvCache } from '@/lib/env'
@@ -44,6 +45,34 @@ describe('createInquiry', () => {
     expect(row!.subjectLabel).toBe('cp-1br')
     expect(row!.deliveryStatus).toBe('pending')
     expect(row!.consentVersion).toBeTruthy()
+  })
+
+  it('records where the visitor came from', async () => {
+    const r = await createInquiry(input({ attribution: { utmSource: 'IG', utmMedium: 'social', utmCampaign: 'nov-sarbet', landingPath: '/developments/city-plus' } }), ctx)
+    const [row] = await db().select().from(inquiries).where(eq(inquiries.id, r.id))
+    expect(row).toMatchObject({ channel: 'instagram', utmSource: 'IG', utmMedium: 'social', utmCampaign: 'nov-sarbet', landingPath: '/developments/city-plus' })
+
+    const direct = await createInquiry(input({ phone: '0911000001' }), ctx)
+    const [d] = await db().select().from(inquiries).where(eq(inquiries.id, direct.id))
+    expect(d).toMatchObject({ channel: 'direct', utmSource: null, referrerHost: null })
+  })
+
+  it('summarises and filters the inbox by channel, counting older rows as untracked', async () => {
+    await createInquiry(input({ attribution: { utmSource: 'instagram' } }), ctx)
+    await createInquiry(input({ phone: '0911000002', attribution: { utmSource: 'ig' } }), ctx)
+    const old = await createInquiry(input({ phone: '0911000003' }), ctx)
+    await db().update(inquiries).set({ channel: null }).where(eq(inquiries.id, old.id))
+    expect(await inquiryChannelCounts(90)).toEqual([{ channel: 'instagram', count: 2 }, { channel: 'untracked', count: 1 }])
+    expect((await listInquiries({ channel: 'instagram', page: 1 })).total).toBe(2)
+    expect((await listInquiries({ channel: 'untracked', page: 1 })).rows.map((r) => r.id)).toEqual([old.id])
+  })
+
+  it('never rejects an inquiry because of malformed attribution', async () => {
+    const bad = { utmSource: 'x'.repeat(500), referrerHost: 'evil host/<script>', landingPath: 'javascript:alert(1)' }
+    const r = await createInquiry(input({ attribution: bad }), ctx)
+    const [row] = await db().select().from(inquiries).where(eq(inquiries.id, r.id))
+    expect(row).toMatchObject({ channel: 'direct', utmSource: null, referrerHost: null, landingPath: null })
+    expect(inquiryInputSchema.safeParse({ ...input(), attribution: 'not-an-object' }).success).toBe(true)
   })
 
   it('is idempotent: retries with the same key return the same inquiry', async () => {
