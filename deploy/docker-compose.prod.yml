@@ -110,3 +110,7 @@ volumes:
 
 networks:
   internal:
+    # IPv6 on the bridge lets Docker NAT published ports for IPv6 clients instead of relaying them
+    # through docker-proxy, which hides the client address (every IPv6 visitor would share one
+    # rate-limit bucket). Docker picks a ULA subnet from its default pool.
+    enable_ipv6: true
